@@ -789,8 +789,8 @@
           <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <div style="font-size:12px; font-weight:700; color:var(--md-accent);">FIRST MONDAY OF THE MONTH</div>
-              <h3>Monthly Governance &amp; Leadership Metrics</h3>
-              <p class="muted" style="font-size:13px;">Keep allow lists minimal, verify your 20 KB character budget, and share four simple metrics with district leadership.</p>
+              <h3>Monthly Governance &amp; Reporting Metrics</h3>
+              <p class="muted" style="font-size:13px;">Keep allow lists minimal, verify your 20 KB character budget, and share four simple metrics with the Executive Director of Technology.</p>
             </div>
             <span class="chip chip-accent">30 Minutes</span>
           </div>
@@ -1138,7 +1138,7 @@ Get-Mailbox user@acpsd.net | fl ForwardingSmtpAddress,DeliverToMailboxAndForward
             <div class="subcard"><strong>Step 1: Take it in (2 min)</strong><br /><span class="muted" style="font-size:12.5px;">Open a ticket. Note reporter, timestamp, sender, subject, and links. Never click links or open attachments outside analysis tools.</span></div>
             <div class="subcard"><strong>Step 2: Find every copy (5 min)</strong><br /><span class="muted" style="font-size:12.5px;">Search Threat Explorer by sender and subject fragment. Widen to the domain if rotating addresses. Count recipients and Inbox copies.</span></div>
             <div class="subcard"><strong>Step 3: Assign verdict (5 min)</strong><br /><span class="muted" style="font-size:12.5px;">Classify as Clean (SPF/DKIM/DMARC pass + expected), Spam (marketing), Phishing (urgency/form/impersonation), or Compromised Account.</span></div>
-            <div class="subcard"><strong>Step 4: Set severity (2 min)</strong><br /><span class="muted" style="font-size:12.5px;">Use the calculator on the left. Notify leadership within 15 minutes for High, or immediately for Critical.</span></div>
+            <div class="subcard"><strong>Step 4: Set severity (2 min)</strong><br /><span class="muted" style="font-size:12.5px;">Use the calculator on the left. Notify the Executive Director of Technology within 15 minutes for High, or immediately for Critical.</span></div>
             <div class="subcard"><strong>Step 5: Contain (Target under 60 min)</strong><br /><span class="muted" style="font-size:12.5px;">Soft delete all copies in Threat Explorer or Advanced Hunting (Hunting also deletes the sender copy of internal mail). Revoke sessions, reset password/MFA, remove inbox rules/forwarding/delegates/app consents, and check Safe Links clicks.</span></div>
             <div class="subcard"><strong>Step 6: Block for next time (10 min)</strong><br /><span class="muted" style="font-size:12.5px;">Add sender, domain, and URLs to Tenant Allow/Block List. If wording will repeat, add a subject pattern to Defender XDR or a body pattern to your reserve in Audit mode.</span></div>
             <div class="subcard"><strong>Step 7: Tell affected users</strong><br /><span class="muted" style="font-size:12.5px;">For High or Critical waves, tell recipients what arrived, that IT removed it, and what to do if they clicked. Never include live links. Refer financial fraud to local police and FBI IC3.</span></div>
@@ -1744,14 +1744,14 @@ EmailEvents
         badge.style.color = '#ffffff';
         box.style.borderColor = '#b42318';
         box.style.background = '#fef3f2';
-        action.textContent = 'Activate Incident Response Plan immediately. Notify district leadership at once, isolate affected accounts, purge all copies, and engage legal or law enforcement as directed.';
+        action.textContent = 'Activate Incident Response Plan immediately. Notify the Executive Director of Technology at once, isolate affected accounts, purge all copies, and engage legal or law enforcement as directed.';
       } else if (tier === 'high') {
         badge.textContent = 'HIGH';
         badge.style.background = '#8a5d00';
         badge.style.color = '#ffffff';
         box.style.borderColor = '#e9c46a';
         box.style.background = '#fef7e6';
-        action.textContent = 'Full containment under 60 minutes. Notify leadership within 15 minutes, soft delete all copies, revoke sessions and MFA, remove inbox forwarding rules, and notify recipients.';
+        action.textContent = 'Full containment under 60 minutes. Notify the Executive Director of Technology within 15 minutes, soft delete all copies, revoke sessions and MFA, remove inbox forwarding rules, and notify recipients.';
       } else if (tier === 'medium') {
         badge.textContent = 'MEDIUM';
         badge.style.background = '#1f5f9e';
