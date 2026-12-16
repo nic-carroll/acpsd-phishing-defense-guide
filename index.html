@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACPSD Microsoft 365 A5 Phishing Defense &amp; Daily Operations Site</title>
+  <style>
+    :root {
+      --md-bg: #f4f6fa;
+      --md-surface: #ffffff;
+      --md-surface-tonal: #eef3fa;
+      --md-surface-subtle: #f8fafc;
+      --md-primary: #0c1a2e;
+      --md-primary-mid: #1a3a63;
+      --md-primary-container: #dde8f6;
+      --md-on-primary: #ffffff;
+      --md-on-primary-container: #0c1a2e;
+      --md-accent: #1f5f9e;
+      --md-amber: #8a5d00;
+      --md-amber-bg: #fef7e6;
+      --md-amber-border: #e9c46a;
+      --md-error: #b42318;
+      --md-error-bg: #fef3f2;
+      --md-success: #146c43;
+      --md-success-bg: #ecfdf3;
+      --md-ink: #0f1c2e;
+      --md-ink-soft: #4a586b;
+      --md-outline: #d5dde8;
+      --md-outline-light: #e7ecf3;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(12, 26, 46, 0.06), 0 1px 2px rgba(12, 26, 46, 0.04);
+      --shadow-md: 0 6px 20px rgba(12, 26, 46, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--md-bg);
+      color: var(--md-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Top Hero Card */
+    .hero {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .hero-copy { max-width: 680px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .chip-accent {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+    .muted { color: var(--md-ink-soft); margin: 0; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(128px, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi {
+      background: var(--md-surface-subtle);
+      border: 1px solid var(--md-outline-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--md-ink-soft); }
+    .kpi-val { font-size: 17px; font-weight: 700; color: var(--md-primary); margin-top: 2px; }
+    .kpi-val.accent { color: var(--md-accent); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--md-outline-light);
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { background: var(--md-surface-tonal); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: var(--md-primary);
+    }
+
+    /* Cards & Layout */
+    .panel { display: block; }
+    .panel.hidden { display: none; }
+    .card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .subcard {
+      background: var(--md-surface-subtle);
+      border: 1px solid var(--md-outline-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--md-surface-tonal); }
+    .btn-primary {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: var(--md-primary);
+    }
+    .btn-primary:hover { background: var(--md-primary-mid); }
+    .btn-tonal {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: transparent;
+    }
+    .btn-tonal:hover { background: #cfe0f4; }
+
+    /* Subtabs */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+    .subtab-btn {
+      appearance: none;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-subtle);
+      color: var(--md-ink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .subtab-btn[aria-selected="true"] {
+      background: var(--md-primary-container);
+      border-color: var(--md-accent);
+      color: var(--md-primary);
+      font-weight: 700;
+    }
+
+    /* Checklists */
+    .checklist { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-subtle);
+      border: 1px solid var(--md-outline-light);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--md-accent);
+      flex-shrink: 0;
+    }
+    .check-item input:checked + .check-text {
+      opacity: 0.62;
+    }
+    .check-item input:checked + .check-text strong {
+      text-decoration: line-through;
+    }
+    .check-text { display: block; font-size: 13px; }
+    .check-text strong { display: block; color: var(--md-primary); margin-bottom: 2px; }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      background: var(--md-amber-bg);
+      border: 1px solid var(--md-amber-border);
+      color: var(--md-ink);
+    }
+    .callout-warn strong { color: var(--md-amber); }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      background: #0f1c2e;
+      color: #f1f5f9;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    .code-wrap pre { margin: 0; padding-right: 68px; white-space: pre; }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.22); }
+    code.inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: var(--md-primary-container);
+      color: var(--md-primary);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 140px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--md-primary-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--md-accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Stacked Budget Bar */
+    .budget-bar {
+      display: flex;
+      width: 100%;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--md-primary-container);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--md-ink-soft);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--md-outline-light);
+    }
+    th {
+      color: var(--md-ink-soft);
+      font-weight: 700;
+      background: var(--md-surface-subtle);
+      white-space: nowrap;
+    }
+
+    /* Severity Output */
+    .sev-box {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 2px solid var(--md-outline);
+      background: var(--md-surface-subtle);
+      margin-top: 14px;
+    }
+    .sev-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { width: 100%; min-width: 740px; height: auto; display: block; }
+
+    .filter-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface);
+      color: var(--md-ink);
+      font-size: 13px;
+    }
+
+    @media print {
+      .nav-tabs, .btn, .copy-btn { display: none !important; }
+      .panel.hidden { display: block !important; }
+      body { background: #ffffff; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="chips">
+            <span class="chip chip-accent">ACPSD Remediation Playbook</span>
+            <span class="chip">Microsoft 365 A5</span>
+            <span class="chip">acpsd.net</span>
+            <span class="chip">student.acpsd.net</span>
+            <span class="chip">students.acpsd.net</span>
+          </div>
+          <h1>Phishing &amp; Scam Mitigation Visual Walkthrough</h1>
+          <p class="muted">
+            A practical setup guide and 30 minute daily defense routine for ACPSD IT staff managing Exchange Online and Microsoft Defender for Office 365 Plan 2 alongside other daily responsibilities.
+          </p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Daily Time Needed</div>
+            <div class="kpi-val">30 Min / Day</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Automated Layers</div>
+            <div class="kpi-val">3 Layers (A5)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Exchange Budget</div>
+            <div class="kpi-val">14,007 / 20,480</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Setup Progress</div>
+            <div id="headerSetupPct" class="kpi-val accent">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Playbook Sections">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">1. Visual Architecture</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="daily">2. Daily Workflow (30 Min)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="setup">3. Step by Step A5 Setup</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">4. ACPSD Scripts (Download)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="triage">5. Fast Phish Triage</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="budget">6. Rules &amp; 20 KB Budget</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: VISUAL ARCHITECTURE -->
+    <section id="tab-overview" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>How Three Automated A5 Layers Stop Phishing Before It Reaches Your Desk</h2>
+            <p class="muted">Exchange Online caps regex pattern text at 20 KB across all rules. Splitting defense across Defender Policies, 10 Exchange Mail Flow Rules, and Defender XDR Custom Detections lets automation handle over 90% of phishing volume.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('setup')">Start A5 Setup Guide</button>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 980 285" role="img" aria-label="ACPSD Three Layer Email Defense Flow">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a586b" />
+              </marker>
+            </defs>
+
+            <!-- Mail Source -->
+            <rect x="10" y="75" width="136" height="118" rx="14" fill="#f8fafc" stroke="#d5dde8" stroke-width="2" />
+            <text x="78" y="106" text-anchor="middle" fill="#0c1a2e" font-size="13" font-weight="700">ACPSD Mail Flow</text>
+            <text x="78" y="128" text-anchor="middle" fill="#4a586b" font-size="12">acpsd.net</text>
+            <text x="78" y="146" text-anchor="middle" fill="#4a586b" font-size="12">student.acpsd.net</text>
+            <text x="78" y="164" text-anchor="middle" fill="#4a586b" font-size="12">students.acpsd.net</text>
+
+            <line x1="146" y1="134" x2="180" y2="134" stroke="#4a586b" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Layer 1 -->
+            <rect x="186" y="24" width="218" height="214" rx="16" fill="#ffffff" stroke="#1f5f9e" stroke-width="2.5" />
+            <rect x="186" y="24" width="218" height="36" rx="14" fill="#dde8f6" />
+            <text x="295" y="47" text-anchor="middle" fill="#0c1a2e" font-size="13" font-weight="700">LAYER 1: Defender Policies</text>
+            <text x="202" y="80" fill="#0c1a2e" font-size="12" font-weight="700">Preemptive A5 Foundation</text>
+            <text x="202" y="102" fill="#4a586b" font-size="12">Standard &amp; Strict Presets</text>
+            <text x="202" y="122" fill="#4a586b" font-size="12">Safe Links (internal + external)</text>
+            <text x="202" y="142" fill="#4a586b" font-size="12">Safe Attachments &amp; ZAP</text>
+            <text x="202" y="162" fill="#4a586b" font-size="12">350 Protected Users + DMARC</text>
+            <text x="202" y="182" fill="#4a586b" font-size="12">Tenant Allow/Block List (10k)</text>
+            <text x="202" y="212" fill="#1f5f9e" font-size="12" font-weight="700">Circuit Breaker: Outbound Limits</text>
+
+            <line x1="404" y1="134" x2="438" y2="134" stroke="#4a586b" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Layer 2 -->
+            <rect x="444" y="24" width="218" height="214" rx="16" fill="#ffffff" stroke="#0c1a2e" stroke-width="2.5" />
+            <rect x="444" y="24" width="218" height="36" rx="14" fill="#e7ecf3" />
+            <text x="553" y="47" text-anchor="middle" fill="#0c1a2e" font-size="13" font-weight="700">LAYER 2: Mail Flow Rules</text>
+            <text x="460" y="80" fill="#0c1a2e" font-size="12" font-weight="700">Pre Delivery Pattern Filter</text>
+            <text x="460" y="102" fill="#4a586b" font-size="12">10 Rules (PH 00 to PH 06)</text>
+            <text x="460" y="122" fill="#4a586b" font-size="12">MFA &amp; QR enrollment lures</text>
+            <text x="460" y="142" fill="#4a586b" font-size="12">Staged job &amp; assistant scams</text>
+            <text x="460" y="162" fill="#4a586b" font-size="12">Throwaway TLD hostnames</text>
+            <text x="460" y="182" fill="#4a586b" font-size="12">External SharePoint CC tag</text>
+            <text x="460" y="212" fill="#0c1a2e" font-size="12" font-weight="700">14,007 / 20,480 chars (6.4k free)</text>
+
+            <line x1="662" y1="134" x2="696" y2="134" stroke="#4a586b" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Layer 3 -->
+            <rect x="702" y="24" width="266" height="214" rx="16" fill="#ffffff" stroke="#146c43" stroke-width="2.5" />
+            <rect x="702" y="24" width="266" height="36" rx="14" fill="#ecfdf3" />
+            <text x="835" y="47" text-anchor="middle" fill="#146c43" font-size="13" font-weight="700">LAYER 3: Defender XDR Hunting</text>
+            <text x="718" y="80" fill="#0c1a2e" font-size="12" font-weight="700">Post Delivery Auto Purge (NRT)</text>
+            <text x="718" y="102" fill="#4a586b" font-size="12">No 20 KB regex size cap</text>
+            <text x="718" y="122" fill="#4a586b" font-size="12">KD01: Credential subjects (Delete)</text>
+            <text x="718" y="142" fill="#4a586b" font-size="12">KD02: Job offer subjects (Delete)</text>
+            <text x="718" y="162" fill="#4a586b" font-size="12">KD03: Campaign subjects (Delete)</text>
+            <text x="718" y="182" fill="#4a586b" font-size="12">KD04: Urgent notices (Alert only)</text>
+            <text x="718" y="212" fill="#146c43" font-size="12" font-weight="700">Removes copies within minutes</text>
+
+            <!-- Bottom Daily Bar -->
+            <rect x="186" y="252" width="782" height="28" rx="9" fill="#0c1a2e" />
+            <text x="577" y="270" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">
+              ACPSD 30 Minute Daily Routine: Morning Sweep (15m) + Afternoon Pulse (10m) + Evening Close (5m)
+            </text>
+          </svg>
+        </div>
+
+        <div class="grid-3" style="margin-top: 18px;">
+          <div class="subcard">
+            <div class="kpi-label" style="font-weight:700; color:var(--md-accent); margin-bottom:4px;">BUILT FOR MULTI HAT STAFF</div>
+            <h3>Automation Handles the Bulk</h3>
+            <p class="muted" style="font-size:13px;">Outbound sending limits act as a circuit breaker if a student or staff mailbox is compromised, stopping mass internal blasts before you even open the portal.</p>
+          </div>
+          <div class="subcard">
+            <div class="kpi-label" style="font-weight:700; color:var(--md-accent); margin-bottom:4px;">RIGHT TOOL FOR EACH INDICATOR</div>
+            <h3>Protect Your 20 KB Budget</h3>
+            <p class="muted" style="font-size:13px;">Put bad sender addresses, domains, and URLs in the Tenant Allow/Block List (up to 10,000 entries each on A5). Save Exchange regex rules strictly for recurring wording patterns.</p>
+          </div>
+          <div class="subcard">
+            <div class="kpi-label" style="font-weight:700; color:var(--md-accent); margin-bottom:4px;">ZERO DISRUPTION ROLLOUT</div>
+            <h3>7 Days in Audit Mode First</h3>
+            <p class="muted" style="font-size:13px;">Every Exchange rule deploys in Audit mode first. Review matches for 7 days, add valid one time passcode domains to exceptions, then enforce one rule family at a time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Bookmark Strip -->
+      <div class="card">
+        <h3>Pin These 6 Microsoft 365 Tabs into a "Daily Phish Check" Browser Folder</h3>
+        <p class="muted" style="font-size:13px; margin-bottom:14px;">Opening all six tabs in one click keeps your Morning, Afternoon, and Evening checks fast and consistent.</p>
+        <div class="grid-3">
+          <div class="subcard"><strong>1. Incidents &amp; Alerts</strong><br /><code class="inline">security.microsoft.com/incidents</code></div>
+          <div class="subcard"><strong>2. Hosted Quarantine</strong><br /><code class="inline">security.microsoft.com/quarantine</code></div>
+          <div class="subcard"><strong>3. User Reported Queue</strong><br /><code class="inline">security.microsoft.com/reportsubmission</code></div>
+          <div class="subcard"><strong>4. Restricted Entities</strong><br /><code class="inline">security.microsoft.com/restrictedentities</code></div>
+          <div class="subcard"><strong>5. Threat Explorer</strong><br /><code class="inline">security.microsoft.com/threatexplorer</code></div>
+          <div class="subcard"><strong>6. Exchange Rule Report</strong><br /><code class="inline">admin.exchange.microsoft.com</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY WORKFLOW -->
+    <section id="tab-daily" class="panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>ACPSD 30 Minute Daily Phishing Mitigation Workflow</h2>
+            <p class="muted">Three short, focused checkpoints that fit around normal IT work. Your checkmarks save locally in your browser.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="resetDailyChecks()">Reset Today's Checks</button>
+            <button class="btn btn-tonal" onclick="window.print()">Print Checklist</button>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab-btn" aria-selected="true" data-daily="morning">Morning Sweep (15 min)</button>
+          <button class="subtab-btn" aria-selected="false" data-daily="afternoon">Afternoon Pulse (10 min)</button>
+          <button class="subtab-btn" aria-selected="false" data-daily="evening">Evening Close (5 min)</button>
+          <button class="subtab-btn" aria-selected="false" data-daily="weekly">Weekly Tune (Mon, 25 min)</button>
+          <button class="subtab-btn" aria-selected="false" data-daily="monthly">Monthly Audit (1st Mon, 30 min)</button>
+        </div>
+
+        <!-- Morning -->
+        <div id="daily-morning" class="daily-panel">
+          <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--md-accent);">START OF DAY (EXAMPLE: 8:00 AM TO 8:15 AM)</div>
+              <h3>Morning Sweep: Catch Overnight Compromises &amp; Clear Reports</h3>
+              <p class="muted" style="font-size:13px;">Check compromised internal accounts first, then clear overnight user reports and obvious quarantine false positives.</p>
+            </div>
+            <span class="chip chip-accent">15 Minutes</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="m1" />
+              <span class="check-text">
+                <strong>1. Check Restricted Entities first (3 min)</strong>
+                Open <code class="inline">security.microsoft.com/restrictedentities</code>. Look for any <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, or <code class="inline">students.acpsd.net</code> account blocked by your outbound spam policy. If found, go immediately to Fast Phish Triage Step 5.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="m2" />
+              <span class="check-text">
+                <strong>2. Scan Defender Incidents and Alerts (4 min)</strong>
+                Open <code class="inline">security.microsoft.com/incidents</code>. Look for <em>User restricted from sending email</em>, <em>Suspicious email sending patterns</em>, and hits from <strong>KD01 to KD04</strong>. Verify KD01 to KD03 soft deleted all copies; review KD04 alerts manually.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="m3" />
+              <span class="check-text">
+                <strong>3. Clear User Reported Queue (5 min)</strong>
+                Open <code class="inline">security.microsoft.com/reportsubmission</code> (User reported tab) plus your security reporting mailbox. Prioritize reports with login links, forms, QR codes, or requests to reply to a personal Gmail/Yahoo address. Block confirmed senders and URLs in Tenant Allow/Block List.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="m4" />
+              <span class="check-text">
+                <strong>4. Quick scan of Transport Rule Quarantine (3 min)</strong>
+                Open <code class="inline">security.microsoft.com/quarantine</code> and filter Policy type to <strong>Transport rule</strong>. Release clearly legitimate mail (especially OTP notices caught by PH 02) and note the rule name for Monday tuning.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Afternoon -->
+        <div id="daily-afternoon" class="daily-panel hidden">
+          <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--md-accent);">MIDDAY / EARLY AFTERNOON (EXAMPLE: 1:00 PM TO 1:10 PM)</div>
+              <h3>Afternoon Pulse: Stop Emerging Waves Before They Spread</h3>
+              <p class="muted" style="font-size:13px;">Catch daytime phishing waves during peak school and office hours so malicious messages never sit in inboxes all afternoon.</p>
+            </div>
+            <span class="chip chip-accent">10 Minutes</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="a1" />
+              <span class="check-text">
+                <strong>1. Check Defender Campaigns &amp; New Alerts (4 min)</strong>
+                Watch for a wave: the same subject or link sent from <strong>three or more internal accounts</strong>, or a sudden jump in hits on one PH rule. Purge copies via Threat Explorer and block indicators in Tenant Allow/Block List.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="a2" />
+              <span class="check-text">
+                <strong>2. Clear Midday User Reports (4 min)</strong>
+                Assign a verdict (Clean, Spam, Phishing, or Compromised Account) to new Outlook Report button submissions. If a real district vendor keeps landing in Junk, fix SPF/DKIM/DMARC instead of adding a permanent allow entry.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="a3" />
+              <span class="check-text">
+                <strong>3. Recheck Restricted Entities (2 min)</strong>
+                Confirm no student or staff account hit the outbound sending limit during lunch hours.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Evening -->
+        <div id="daily-evening" class="daily-panel hidden">
+          <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--md-accent);">END OF DAY (EXAMPLE: 4:45 PM TO 4:50 PM)</div>
+              <h3>Evening Close: Clean Slate Before Overnight Hours</h3>
+              <p class="muted" style="font-size:13px;">Release legitimate held mail before close of business, confirm active incidents are contained, and log a brief shift note.</p>
+            </div>
+            <span class="chip chip-accent">5 Minutes</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="e1" />
+              <span class="check-text">
+                <strong>1. Final Quarantine False Positive Release (2 min)</strong>
+                Scan Quarantine (Transport rule and Anti phishing) so no teacher, staff member, or student waits overnight for legitimate mail.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="e2" />
+              <span class="check-text">
+                <strong>2. Verify Containment on Open Cases (2 min)</strong>
+                Confirm zero copies remain in Inboxes for confirmed campaigns and every compromised account has sessions revoked, password/MFA reset, and inbox forwarding rules removed.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="daily-cb" data-save="e3" />
+              <span class="check-text">
+                <strong>3. Log Shift Note &amp; Escalations (1 min)</strong>
+                Record verdicts, indicators blocked, and any High or Critical handoffs in your ticket queue.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Weekly -->
+        <div id="daily-weekly" class="daily-panel hidden">
+          <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--md-accent);">EVERY MONDAY</div>
+              <h3>Weekly Tune: Keep Rules Accurate &amp; Budget Healthy</h3>
+              <p class="muted" style="font-size:13px;">Retire quiet campaign rules, rotate active reserve libraries, and review Entra ID sign in anomalies.</p>
+            </div>
+            <span class="chip chip-accent">25 Minutes</span>
+          </div>
+          <div class="checklist">
+            <div class="subcard"><strong>1. Review PH Rule Hit Counts &amp; False Positives:</strong> In Exchange Admin Center &gt; Reports &gt; Mail flow &gt; Mail flow rule report, retire any rapid response campaign rule with zero confirmed matches in 30 days.</div>
+            <div class="subcard"><strong>2. Rotate Reserve Libraries by Volume:</strong> Rank LIB 05 to LIB 16 against last week's reports and KD04 alerts. Only add a library rule if at least 1,000 characters stay free afterward (always start in Audit mode).</div>
+            <div class="subcard"><strong>3. Audit Entra ID Sign Ins &amp; Expiring Lists:</strong> Check Entra ID sign in and MFA logs for impossible travel and review Tenant Allow/Block List expirations.</div>
+          </div>
+        </div>
+
+        <!-- Monthly -->
+        <div id="daily-monthly" class="daily-panel hidden">
+          <div class="subcard" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--md-accent);">FIRST MONDAY OF THE MONTH</div>
+              <h3>Monthly Governance &amp; Leadership Metrics</h3>
+              <p class="muted" style="font-size:13px;">Keep allow lists minimal, verify your 20 KB character budget, and share four simple metrics with district leadership.</p>
+            </div>
+            <span class="chip chip-accent">30 Minutes</span>
+          </div>
+          <div class="checklist">
+            <div class="subcard"><strong>1. Run the 20 KB Budget Script:</strong> Confirm total Exchange pattern characters remain under 20,480 with at least 5,000 characters reserved for rapid response.</div>
+            <div class="subcard"><strong>2. Review Protected Users &amp; Outbound Limits:</strong> Update your 350 protected users list for new district leaders, finance, payroll, or HR staff, and tune priority group outbound sending limits.</div>
+            <div class="subcard"><strong>3. Report 4 Key Metrics:</strong> Mean time to contain, catch rate before delivery, false positive rate, and compromised accounts contained.</div>
+          </div>
+        </div>
+
+        <!-- SLA Strip -->
+        <div class="grid-3" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--md-outline-light);">
+          <div class="subcard">
+            <strong style="color:var(--md-accent);">Target: Under 30 Minutes</strong>
+            <p class="muted" style="font-size:12.5px; margin-top:4px;">Open every user report or high severity alert during staffed hours and assign a verdict within 2 hours.</p>
+          </div>
+          <div class="subcard">
+            <strong style="color:var(--md-accent);">Target: Under 60 Minutes</strong>
+            <p class="muted" style="font-size:12.5px; margin-top:4px;">Contain compromised internal accounts (revoke, reset, block) and purge every copy of a confirmed campaign.</p>
+          </div>
+          <div class="subcard">
+            <strong style="color:var(--md-accent);">Target: Same Business Day</strong>
+            <p class="muted" style="font-size:12.5px; margin-top:4px;">Release confirmed false positives before evening close and log every verdict for trend tracking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STEP BY STEP A5 SETUP -->
+    <section id="tab-setup" class="panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Step by Step O365 Exchange &amp; Defender A5 Setup for ACPSD</h2>
+            <p class="muted">Use a dedicated admin account with Exchange Administrator and Security Administrator roles and phishing resistant sign in. Total build time is about 9 hours plus 7 days in Audit mode.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="progress-track"><div id="setupProgressBar" class="progress-fill" style="width:0%"></div></div>
+            <strong id="setupProgressText" style="font-size:13px;">0 / 18</strong>
+          </div>
+        </div>
+
+        <!-- Phase 0 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 0: Prepare ACPSD Environment (About 2 Hours)</h3>
+            <span class="chip">Prerequisites</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p0_1" />
+              <span class="check-text">
+                <strong>Create one Priority Group for student mailboxes</strong>
+                Create one identity synced Microsoft 365 group holding mailboxes across <code class="inline">student.acpsd.net</code> and <code class="inline">students.acpsd.net</code> (or use envelope regex <code class="inline">@students?\.acpsd\.net$</code>).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p0_2" />
+              <span class="check-text">
+                <strong>Verify ACPSD name alternation pattern</strong>
+                Prebuilt in the Tab 4 scripts as <code class="inline">acpsd|aiken\s*county</code> (uses 14,007 of 20,480 Exchange characters, keeping 6,473 free for rapid response).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p0_3" />
+              <span class="check-text">
+                <strong>Collect three text files (one entry per line)</strong>
+                (1) Approved vendor sender domains sending legitimate MFA/OTP codes, (2) Known blocked senders/domains, (3) Security reporting mailbox (e.g., <code class="inline">phishreports@acpsd.net</code>).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p0_4" />
+              <span class="check-text">
+                <strong>Log a change ticket &amp; connect Exchange Online PowerShell</strong>
+                Attach the downloaded ACPSD scripts to your change record, then connect from an admin workstation:
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code>Install-Module ExchangeOnlineManagement -Scope CurrentUser
+Connect-ExchangeOnline -UserPrincipalName admin@acpsd.net</code></pre>
+          </div>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 1: Configure Microsoft Defender A5 Policies (About 3 Hours)</h3>
+            <span class="chip">Layer 1</span>
+          </div>
+          <p class="muted" style="font-size:12.5px; margin-bottom:10px;">Portal: <code class="inline">security.microsoft.com</code> &gt; Email and collaboration &gt; Policies and rules &gt; Threat policies</p>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_1" />
+              <span class="check-text">
+                <strong>Preset Security Policies</strong>
+                Turn on <strong>Standard</strong> protection for all recipients. Add a <strong>Strict</strong> group for district executives, finance, payroll, HR, and every administrator account.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_2" />
+              <span class="check-text">
+                <strong>Anti Phishing Policy</strong>
+                Add up to 350 protected users (superintendent, cabinet, principals, payroll, help desk, security). Enable domain impersonation for <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, and <code class="inline">students.acpsd.net</code>, plus mailbox intelligence and intelligence for impersonation protection. Set impersonation actions to <strong>Quarantine</strong>, leave spoof intelligence on, and honor DMARC.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_3" />
+              <span class="check-text">
+                <strong>Safe Links &amp; Safe Attachments</strong>
+                Turn on Safe Links for email, Teams, and Office apps. Enable for <strong>internal mail</strong>, wait for URL scanning before delivery, and block click through to original URL. Turn on Safe Attachments with <strong>Dynamic Delivery</strong>.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_4" />
+              <span class="check-text">
+                <strong>Anti Malware Policy</strong>
+                Enable common attachments filter (keep defaults + add <code class="inline">.386 .3gr .add .ade .asp .bas .crt .dbx .dll .fon .hlp .inf .ins .js .mdb .msi .ocx .pcd .reg .shs .url</code>), set action to <strong>Quarantine</strong>, and enable <strong>Zero Hour Auto Purge (ZAP)</strong>.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_5" />
+              <span class="check-text">
+                <strong>Outbound Spam Policy for Priority Group (Circuit Breaker)</strong>
+                First check message trace for the largest legitimate send from student accounts. Set starting limits: <strong>300 internal/hr</strong>, <strong>100 external/hr</strong>, <strong>1,000/day</strong>, action = <strong>Restrict user from sending mail</strong>, and notify the security mailbox. Tune after 30 days.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p1_6" />
+              <span class="check-text">
+                <strong>Advanced Delivery, Outlook Report Button &amp; External Tag</strong>
+                Add phishing simulation vendor domains/IPs/URLs on the Phishing simulation tab and your security mailbox on the SecOps mailbox tab. Enable the Microsoft Report button in Outlook (send to security mailbox + Microsoft). Run the native External tag command:
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code>Set-ExternalInOutlook -Enabled $true</code></pre>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 2: Load Known Bad Senders &amp; URLs into Tenant Allow/Block List (About 1 Hour)</h3>
+            <span class="chip">Layer 1</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p2_1" />
+              <span class="check-text">
+                <strong>Batch import blocked senders &amp; URLs (20 entries per batch)</strong>
+                Defender Plan 2 allows up to 10,000 sender entries and 10,000 URL entries. Review your list first so no legitimate district vendor is blocked (blocked senders are quarantined and users cannot email them).
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code>$blocked = Get-Content .\Blocked_Senders.txt
+$batch = @()
+foreach ($e in $blocked) {
+  $batch += $e
+  if ($batch.Count -eq 20) {
+    New-TenantAllowBlockListItems -ListType Sender -Block -Entries $batch -NoExpiration
+    $batch = @()
+  }
+}
+if ($batch) { New-TenantAllowBlockListItems -ListType Sender -Block -Entries $batch -NoExpiration }
+
+# Block malicious URLs or form shorteners
+New-TenantAllowBlockListItems -ListType Url -Block -NoExpiration -Entries "bad.example/q/*","short.example/abc123"</code></pre>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 3: Deploy 10 Exchange Mail Flow Rules in Audit Mode (2 Hours + 7 Days Audit)</h3>
+            <span class="chip">Layer 2</span>
+          </div>
+          <div class="callout callout-warn">
+            <strong>Check PH 02 Before Enforcing:</strong> The MFA prompt pattern can also match legitimate one time passcode notices from government portals, health plans, and shipping carriers. Check your 7 day Audit results and add those valid domains to <code class="inline">$ApprovedSenderDomains</code> before switching PH 02 to Enforce.
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p3_1" />
+              <span class="check-text">
+                <strong>Download <code class="inline">ACPSD_Exchange_Phishing_Mail_Flow_Rules.ps1</code> from Tab 4</strong>
+                Already configured for <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, and <code class="inline">students.acpsd.net</code>. Confirm <code class="inline">$PriorityGroup</code>, <code class="inline">$ApprovedSenderDomains</code>, and <code class="inline">$SecurityBypass</code> at the top of the file.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p3_2" />
+              <span class="check-text">
+                <strong>Run the script in Audit mode</strong>
+                Creates PH 00 through PH 06 in exact priority order (staged rules PH 03A/B and PH 04A/B/C depend on order and the <code class="inline">X-Org-Lure</code> header).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p3_3" />
+              <span class="check-text">
+                <strong>Review Mail Flow Rule Report after 7 days</strong>
+                Open <code class="inline">admin.exchange.microsoft.com</code> &gt; Reports &gt; Mail flow &gt; Mail flow rule report. Confirm matches in message trace are phishing before enforcing.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 4: Deploy 4 Defender XDR Custom Detections (About 1 Hour)</h3>
+            <span class="chip">Layer 3</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p4_1" />
+              <span class="check-text">
+                <strong>Download <code class="inline">ACPSD_Defender_Phishing_Custom_Detections.kql</code> from Tab 4</strong>
+                Preconfigured with <code class="inline">acpsd|aiken\s*county</code> and <code class="inline">@students?\.acpsd\.net$</code> covering both student domains.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p4_2" />
+              <span class="check-text">
+                <strong>Test over 30 days &amp; deploy as Continuous (NRT)</strong>
+                In Defender portal &gt; Investigation and response &gt; Hunting &gt; Advanced hunting, run KD01 to KD04, review results, then select <strong>Create detection rule</strong> (Frequency: Continuous NRT, Severity: Medium, Category: Initial access). Actions: <strong>Delete email (Soft delete)</strong> for KD01, KD02, KD03; <strong>Alert only (no action)</strong> for KD04.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Phase 5 & 6 -->
+        <div class="subcard">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Phase 5 &amp; 6: Test, Enforce One Family at a Time &amp; Monitor Budget</h3>
+            <span class="chip">Go Live</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p5_1" />
+              <span class="check-text">
+                <strong>Send lure samples &amp; benign lookalikes from a test student mailbox</strong>
+                Verify lure samples show the expected PH rule in Audit and appear in Custom Detections within minutes, while benign subjects ("Graduation Review Action Required", "Assistant Position Posted", "Housing Information") pass cleanly.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="setup-cb" data-setup="p5_2" />
+              <span class="check-text">
+                <strong>Switch rules to Enforce one family at a time</strong>
+                Start with PH 01 and PH 06 (lowest false positive risk), then PH 05, PH 03A/B, PH 04A/B/C, and PH 02 last (after adding valid OTP domains).
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code># Enforce a verified rule
+Set-TransportRule -Identity "PH 01 Inbound MFA enrollment lure" -Mode Enforce
+
+# Monthly 20 KB Exchange pattern budget check
+$sum = 0
+Get-TransportRule | ForEach-Object {
+  foreach($p in 'SubjectMatchesPatterns','SubjectOrBodyMatchesPatterns','HeaderMatchesPatterns','FromAddressMatchesPatterns','AttachmentNameMatchesPatterns','SubjectContainsWords','SubjectOrBodyContainsWords','HeaderContainsWords','ExceptIfHeaderMatchesPatterns','ExceptIfSubjectOrBodyMatchesPatterns') {
+    if ($_.$p) { $sum += ($_.$p | ForEach-Object { "$_".Length } | Measure-Object -Sum).Sum }
+  }
+}
+"{0:N0} of 20,480 characters used" -f $sum</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: READY TO RUN ACPSD SCRIPTS -->
+    <section id="tab-scripts" class="panel hidden">
+      <div class="card">
+        <h2>Ready to Run ACPSD Scripts (Built In Download &amp; Copy)</h2>
+        <p class="muted" style="margin-bottom:16px;">Both files are preconfigured for <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, and <code class="inline">students.acpsd.net</code> with zero remaining placeholders. Download them directly to your admin workstation or copy them to your clipboard.</p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="chips"><span class="chip">Layer 2: Exchange Online</span><span class="chip">14,007 / 20,480 chars</span></div>
+            <h3>ACPSD_Exchange_Phishing_Mail_Flow_Rules.ps1</h3>
+            <p class="muted" style="font-size:13px; margin-bottom:14px;">Creates all 10 mail flow rules (PH 00 through PH 06) in Audit mode with <code class="inline">$OrgName = 'acpsd|aiken\s*county'</code> and <code class="inline">$OrgDomain = 'acpsd.net'</code>. Verify <code class="inline">$PriorityGroup</code>, <code class="inline">$ApprovedSenderDomains</code>, and <code class="inline">$SecurityBypass</code> on lines 22 to 26 before running.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary" onclick="downloadEmbedded('ps1-source', 'ACPSD_Exchange_Phishing_Mail_Flow_Rules.ps1')">Download .ps1 File</button>
+              <button class="btn btn-tonal" onclick="copyEmbedded('ps1-source', this)">Copy Full PowerShell</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="chips"><span class="chip">Layer 3: Defender XDR</span><span class="chip">Continuous NRT</span></div>
+            <h3>ACPSD_Defender_Phishing_Custom_Detections.kql</h3>
+            <p class="muted" style="font-size:13px; margin-bottom:14px;">Contains KD01, KD02, KD03 (Soft delete), and KD04 (Alert only) using <code class="inline">@students?\.acpsd\.net$</code> so both <code class="inline">student.acpsd.net</code> and <code class="inline">students.acpsd.net</code> are protected automatically.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary" onclick="downloadEmbedded('kql-source', 'ACPSD_Defender_Phishing_Custom_Detections.kql')">Download .kql File</button>
+              <button class="btn btn-tonal" onclick="copyEmbedded('kql-source', this)">Copy Full KQL File</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FAST PHISH TRIAGE -->
+    <section id="tab-triage" class="panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Interactive Severity Calculator</h2>
+          <p class="muted" style="font-size:13px; margin-bottom:14px;">Check what you see in Threat Explorer to get the immediate severity tier and response action.</p>
+
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="critical" /><span class="check-text">Credentials confirmed entered AND MFA approved</span></label>
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="critical" /><span class="check-text">Money lost or regulated student/staff data exposed</span></label>
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="high" /><span class="check-text">Sent from a compromised internal ACPSD account</span></label>
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="high" /><span class="check-text">More than 50 recipients reached</span></label>
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="high" /><span class="check-text">Any user clicked, replied, or saw a credential/payment form</span></label>
+            <label class="check-item"><input type="checkbox" class="sev-cb" data-level="medium" /><span class="check-text">Multiple recipients (under 50), no clicks or replies</span></label>
+          </div>
+
+          <div id="sevBox" class="sev-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:12px; font-weight:700; color:var(--md-ink-soft);">RECOMMENDED RESPONSE TIER</span>
+              <span id="sevBadge" class="sev-badge" style="background:var(--md-primary-container); color:var(--md-primary);">LOW</span>
+            </div>
+            <div id="sevAction" style="font-size:13.5px; font-weight:600;">
+              Purge the single external message, block the sender in Tenant Allow/Block List, and close the ticket.
+            </div>
+          </div>
+
+          <div class="subcard" style="margin-top:16px;">
+            <h3>Compromised Account Persistence Check</h3>
+            <p class="muted" style="font-size:12.5px;">A password reset does NOT remove attacker inbox rules or forwarding. Always run these commands after revoking sessions and resetting MFA:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="copyText(this)">Copy</button>
+              <pre><code>Get-InboxRule -Mailbox user@acpsd.net
+Get-Mailbox user@acpsd.net | fl ForwardingSmtpAddress,DeliverToMailboxAndForward</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>8 Step Fast Phish Triage Playbook</h2>
+          <p class="muted" style="font-size:13px; margin-bottom:14px;">Follow this exact sequence whenever a confirmed phish or compromised account surfaces (about 30 minutes routine).</p>
+          <div class="checklist">
+            <div class="subcard"><strong>Step 1: Take it in (2 min)</strong><br /><span class="muted" style="font-size:12.5px;">Open a ticket. Note reporter, timestamp, sender, subject, and links. Never click links or open attachments outside analysis tools.</span></div>
+            <div class="subcard"><strong>Step 2: Find every copy (5 min)</strong><br /><span class="muted" style="font-size:12.5px;">Search Threat Explorer by sender and subject fragment. Widen to the domain if rotating addresses. Count recipients and Inbox copies.</span></div>
+            <div class="subcard"><strong>Step 3: Assign verdict (5 min)</strong><br /><span class="muted" style="font-size:12.5px;">Classify as Clean (SPF/DKIM/DMARC pass + expected), Spam (marketing), Phishing (urgency/form/impersonation), or Compromised Account.</span></div>
+            <div class="subcard"><strong>Step 4: Set severity (2 min)</strong><br /><span class="muted" style="font-size:12.5px;">Use the calculator on the left. Notify leadership within 15 minutes for High, or immediately for Critical.</span></div>
+            <div class="subcard"><strong>Step 5: Contain (Target under 60 min)</strong><br /><span class="muted" style="font-size:12.5px;">Soft delete all copies in Threat Explorer or Advanced Hunting (Hunting also deletes the sender copy of internal mail). Revoke sessions, reset password/MFA, remove inbox rules/forwarding/delegates/app consents, and check Safe Links clicks.</span></div>
+            <div class="subcard"><strong>Step 6: Block for next time (10 min)</strong><br /><span class="muted" style="font-size:12.5px;">Add sender, domain, and URLs to Tenant Allow/Block List. If wording will repeat, add a subject pattern to Defender XDR or a body pattern to your reserve in Audit mode.</span></div>
+            <div class="subcard"><strong>Step 7: Tell affected users</strong><br /><span class="muted" style="font-size:12.5px;">For High or Critical waves, tell recipients what arrived, that IT removed it, and what to do if they clicked. Never include live links. Refer financial fraud to local police and FBI IC3.</span></div>
+            <div class="subcard"><strong>Step 8: Close the record</strong><br /><span class="muted" style="font-size:12.5px;">Record verdict, severity, recipient count, accounts contained, indicators blocked, rules changed, and time to containment.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: RULES & 20 KB BUDGET -->
+    <section id="tab-budget" class="panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>ACPSD Exchange Online 20 KB Pattern Budget (14,007 / 20,480 Characters)</h2>
+            <p class="muted">Keep at least 5,000 characters free for rapid response rules during active waves. Larger subject libraries run in Defender XDR (Layer 3) with zero size cap.</p>
+          </div>
+          <span class="chip chip-accent">6,473 Chars Free Reserve</span>
+        </div>
+
+        <div class="budget-bar">
+          <div style="width: 30.0%; background:#1f5f9e;" title="PH 03A + PH 03B Job Scam: 6,146 chars"></div>
+          <div style="width: 35.9%; background:#0c1a2e;" title="PH 04A + PH 04B + PH 04C Part Time Scam: 7,359 chars"></div>
+          <div style="width: 2.5%; background:#146c43;" title="PH 01, PH 02, PH 05, PH 06: 502 chars"></div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#1f5f9e;"></span> Job Scam Staged (PH 03A/B): 6,146 chars</span>
+          <span class="legend-item"><span class="swatch" style="background:#0c1a2e;"></span> Part Time Staged (PH 04A/B/C): 7,359 chars</span>
+          <span class="legend-item"><span class="swatch" style="background:#146c43;"></span> MFA, SharePoint &amp; TLD (PH 01, 02, 05, 06): 502 chars</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--md-primary-container); border:1px solid var(--md-outline);"></span> Rapid Response Reserve: 6,473 chars</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Complete 20 Pattern Library Reference (LIB 01 to LIB 20)</h3>
+            <p class="muted" style="font-size:13px;">Filter by layer to see what runs in Exchange, what runs in Defender XDR, and what waits in reserve.</p>
+          </div>
+          <select id="libFilter" class="filter-select" aria-label="Filter libraries">
+            <option value="all">All 20 Libraries</option>
+            <option value="exchange">Deployed in Exchange (Layer 2)</option>
+            <option value="defender">Deployed in Defender XDR (Layer 3)</option>
+            <option value="reserve">Library Reserve (Rotate by Volume)</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Lure Family</th>
+                <th>Logic</th>
+                <th>Action</th>
+                <th>ACPSD Deployment Status</th>
+              </tr>
+            </thead>
+            <tbody id="libTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Embedded ACPSD Scripts for One Click Download & Copy -->
+  <script type="text/plain" id="ps1-source"><#
+Exchange Online phishing mail flow rules (companion to the Phishing and Spam Protection guide)
+
+HOW TO USE
+1. Connect-ExchangeOnline -UserPrincipalName <admin UPN>
+2. Fill in the variables below. $OrgName is a regex alternation of the names attackers
+   use for your organization, configured below for ACPSD ('acpsd|aiken\s*county').
+3. Run the script. Every rule is created in Audit mode, so no message is changed.
+4. After 7 days of clean results in the mail flow rule report, switch each rule:
+   Set-TransportRule -Identity "<rule name>" -Mode Enforce
+
+Pattern budget: all MatchesPatterns and ContainsWords text in the organization may total
+20 KB (20,480 characters). With $OrgName = 'acpsd|aiken\s*county' and ACPSD domains these rules use 14,012 characters,
+leaving 6,468 for rapid response rules.
+#>
+
+# Names attackers use for your organization (regex alternation, no outer parentheses)
+$OrgName = 'acpsd|aiken\s*county'
+# Your primary accepted domain
+$OrgDomain = 'acpsd.net'
+# Group that holds the highest risk mailboxes (for example students, new hires, or frontline staff)
+$PriorityGroup = 'Priority Mail Users'
+# Approved vendor sender domains that legitimately send MFA codes or enrollment mail
+$ApprovedSenderDomains = @('example.org')
+# Security team mailboxes allowed to send lure samples for testing
+$SecurityBypass = @('phishreports@acpsd.net')
+
+function P([string[]]$x) {
+  $x | ForEach-Object { $_.Replace('(?:contoso)', "(?:$OrgName)").Replace('contoso\.com', '(?:students?\.)?' + [regex]::Escape($OrgDomain)) }
+}
+
+$prio = 0
+
+# PH00  Removes the X-Org-Lure header from outside mail so no sender can forge a stage mark.
+# Source: Control rule   Pattern characters: 0
+New-TransportRule -Name "PH 00 Strip outside copies of control headers" -Mode Audit -Priority ($prio++) `
+  -FromScope NotInOrganization `
+  -RemoveHeader 'X-Org-Lure' `
+  -SetAuditSeverity Medium -Comments "Control rule"
+
+# PH01  Quarantines outside mail that copies an MFA enrollment subject.
+# Source: LIB 20   Pattern characters: 160
+New-TransportRule -Name "PH 01 Inbound MFA enrollment lure" -Mode Audit -Priority ($prio++) `
+  -FromScope NotInOrganization `
+  -SubjectMatchesPatterns (P @('^\s*(\[external\]\s*)?(duo(\s*security)?|mfa|multi[\s-]?factor|two[\s-]?factor|authenticator)\s*(enrollment|enrolment|registration|setup)\s*(\(automated\))?\s*$')) `
+  -Quarantine $true `
+  -SetAuditSeverity Medium -Comments "LIB 20"
+
+# PH02  Quarantines mail to the priority group that pairs an MFA subject with enrollment wording.
+# Source: LIB 17   Pattern characters: 170
+New-TransportRule -Name "PH 02 Priority group MFA prompt lure" -Mode Audit -Priority ($prio++) `
+  -SentToMemberOf $PriorityGroup `
+  -SubjectMatchesPatterns (P @('\b(duo|duo security|duo mobile|duo push|multi[\s-]?factor|two[\s-]?factor|2fa|mfa)\b')) `
+  -SubjectOrBodyMatchesPatterns (P @('(?:scan (?:the )?qr code|enroll(?:ment)?|set up|activate|authenticate|automated email)')) `
+  -ExceptIfSenderDomainIs $ApprovedSenderDomains `
+  -Quarantine $true `
+  -SetAuditSeverity Medium -Comments "LIB 17"
+
+# PH03A  Marks priority group mail that matches the first job scam pattern.
+# Source: LIB 04 pattern 1   Pattern characters: 4,168
+New-TransportRule -Name "PH 03A Job scam stage 1" -Mode Audit -Priority ($prio++) `
+  -FromMemberOf $PriorityGroup `
+  -SubjectOrBodyMatchesPatterns (P @('(?:(?:\b(?:resume|résumé|cv|cover[\s\p{Z}]{1,}letter|apply|application|applicants?)\b|\b(?:personal|private|alternate|alternative|non-?school|other)[\s\p{Z}]{1,}e-?mail\b)[\s\S]{0,60}?[a-z0-9._%+-]{1,}[\s\p{Z}]?(?:@|\(at\)|\[at\])[\s\p{Z}]?(?:gmail|googlemail|yahoo|ymail|aol|outlook|hotmail|live|msn|icloud|me|mail|proton(?:mail)?|gmx|zoho|yandex)[\s\p{Z}]?(?:\.|\(dot\)|\[dot\])[\s\p{Z}]?(?:com|net|me|ch|de|ru|co\.uk|ca)\b|[a-z0-9._%+-]{1,}[\s\p{Z}]?(?:@|\(at\)|\[at\])[\s\p{Z}]?(?:gmail|googlemail|yahoo|ymail|aol|outlook|hotmail|live|msn|icloud|me|mail|proton(?:mail)?|gmx|zoho|yandex)[\s\p{Z}]?(?:\.|\(dot\)|\[dot\])[\s\p{Z}]?(?:com|net|me|ch|de|ru|co\.uk|ca)\b[\s\S]{0,40}?\b(?:with|and|including)[\s\p{Z}]{1,}(?:a[\s\p{Z}]{1,}copy[\s\p{Z}]{1,}of[\s\p{Z}]{1,})?your[\s\p{Z}]{1,}(?:resume|résumé|cv|details|info\w{0,})\b|\bat[\s\p{Z}]{1,}(?:gmail|yahoo|outlook|hotmail|icloud|proton\w{0,})[\s\p{Z}]{1,}dot[\s\p{Z}]{1,}(?:com|net)\b|\b(?:apply\w{0,}|repl\w{1,}|respond\w{0,}|writ\w{1,}|send\w{0,}|using)[\s\p{Z}]{1,}(?:from[\s\p{Z}]{1,})?(?:with[\s\p{Z}]{1,})?(?:your[\s\p{Z}]{1,})?(?:an?[\s\p{Z}]{1,})?(?:non-?school|alternate|alternative|private)[\s\p{Z}]{1,}(?:personal[\s\p{Z}]{1,})?e-?mail\b|\b(?:full[\s\p{Z}]{1,}name|phone|cell)[\s\S]{0,40}?\b(?:alternate|alternative|non-?school|private)[\s\p{Z}]{1,}e-?mail\b|\bmember[\s\p{Z}]{1,}of[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:contoso)[\s\p{Z}]{1,}(?:university[\s\p{Z}]{1,})?board\b|\bboard[\s\p{Z}]{1,}(?:associates?|members?|representatives?)[\s\p{Z}]{1,}(?:from|of|at)[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:contoso)\b|\b(?:part|member)[\s\p{Z}]{1,}of[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:contoso)[''’]?s?[\s\p{Z}]{1,}alumni\b|\bprominent[\s\p{Z}]{1,}figure\b|\beverything[\s\p{Z}]{1,}about[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:job|position|employment|offer|opportunity)[\s\p{Z}]{1,}has[\s\p{Z}]{1,}been[\s\p{Z}]{1,}(?:checked|verified|vetted|confirmed)|\b100[\s\p{Z}]{0,}%[\s\p{Z}]{0,}(?:genuine|legit\w{0,})|\b(?:completely|totally|fully)[\s\p{Z}]{1,}(?:genuine|legit\w{0,})|\b(?:currently|presently)[\s\p{Z}]{1,}(?:out[\s\p{Z}]{1,}of[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:country|state|town)|away|travel\w{1,}|abroad|on[\s\p{Z}]{1,}(?:a[\s\p{Z}]{1,})?(?:business[\s\p{Z}]{1,})?trip)\b[\s\S]{0,60}?\b(?:personal[\s\p{Z}]{1,}assistant|errands?)|\b(?:while|whenever|when)[\s\p{Z}]{1,}(?:he|she|they)(?:[''’]s|[\s\p{Z}]{1,}(?:is|are|will[\s\p{Z}]{1,}be))[\s\p{Z}]{1,}away[\s\p{Z}]{1,}from[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?(?:state|country)\b|\b(?:time|travels?)[\s\p{Z}]{1,}(?:away[\s\p{Z}]{1,}from|out[\s\p{Z}]{1,}of)[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?state\b|\b(?:administrative|admin|personal|operational)[\s\p{Z}]{1,}(?:support|assistance)[\s\p{Z}]{1,}(?:to|for|across|at|and)[\s\p{Z}]{1,}(?:\w{1,}[\s\p{Z}]{1,}){0,5}orphan|\b(?:welfare|well-?being)[\s\p{Z}]{1,}of[\s\p{Z}]{1,}(?:the[\s\p{Z}]{1,})?orphan|\b(?:posting|vacancy|listing)[\s\p{Z}]{1,}(?:\w{1,}[\s\p{Z}]{1,}){0,2}will[\s\p{Z}]{1,}be[\s\p{Z}]{1,}taken[\s\p{Z}]{1,}down\b|\bvacancy[\s\p{Z}]{1,}(?:\w{1,}[\s\p{Z}]{1,}){0,2}will[\s\p{Z}]{1,}be[\s\p{Z}]{1,}(?:withdrawn|pulled|closed)\b|\b(?:text|sms|(?:whats[\s\p{Z}]{0,}app|telegram|(?:google[\s\p{Z}]{1,})?hangouts?|wickr|kik))\b[\s\S]{0,30}?(?:[+]?1[\s\p{Z}.-]{0,2})?\(?\d{3}\)?[\s\p{Z}.-]{0,2}\d{3}[\s\p{Z}.-]{0,2}\d{4}\b[\s\S]{0,15}?\b(?:for[\s\p{Z}]{1,}(?:more[\s\p{Z}]{1,})?(?:details|info\w{0,})|to[\s\p{Z}]{1,}apply)|(?:[+]?1[\s\p{Z}.-]{0,2})?\(?\d{3}\)?[\s\p{Z}.-]{0,2}\d{3}[\s\p{Z}.-]{0,2}\d{4}\b[\s\S]{0,20}?\b(?:on|via)[\s\p{Z}]{1,}(?:whats[\s\p{Z}]{0,}app|telegram|(?:google[\s\p{Z}]{1,})?hangouts?|wickr|kik)|\b(?:whats[\s\p{Z}]{0,}app|telegram|(?:google[\s\p{Z}]{1,})?hangouts?|wickr|kik)\b[\s\S]{0,20}?@[a-z0-9_]{3,}|\b(?:wa|t)\.me/|\b(?:interviews?[\s\p{Z}]{1,}(?:will[\s\p{Z}]{1,}be|is|are)[\s\p{Z}]{1,}(?:conducted|held|done)[\s\p{Z}]{1,}(?:on|via|through)|(?:reach|contact|message|add|text)[\s\p{Z}]{1,}(?:me|us)[\s\p{Z}]{1,}(?:on|via))[\s\p{Z}]{1,}(?:whats[\s\p{Z}]{0,}app|telegram|(?:google[\s\p{Z}]{1,})?hangouts?|wickr|kik)|\bshopping[\s\p{Z}]{1,}evaluations?\b|\bearn\w{0,3}[\s\p{Z}]{1,}up[\s\p{Z}]{0,}-[\s\p{Z}]{0,}to\b|\bstaffs[\s\p{Z}]{1,}(?:and|&|&amp;)[\s\p{Z}]{1,}students\b)')) `
+  -ExceptIfFrom $SecurityBypass `
+  -SetHeaderName 'X-Org-Lure' `
+  -SetHeaderValue 'JS1' `
+  -SetAuditSeverity Medium -Comments "LIB 04 pattern 1"
+
+# PH03B  Quarantines the message when stage 1 matched and the second pattern also matches.
+# Source: LIB 04 pattern 2   Pattern characters: 1,934
+New-TransportRule -Name "PH 03B Job scam stage 2" -Mode Audit -Priority ($prio++) `
+  -HeaderContainsMessageHeader 'X-Org-Lure' `
+  -HeaderContainsWords 'JS1' `
+  -SubjectOrBodyMatchesPatterns (P @('(?:\bpart[\s\p{Z}]{0,}-?[\s\p{Z}]{0,}time\b|\bjobs?[\s\p{Z}]{1,}(?:offers?|opportunit(?:y|ies)|title|description|responsibilit(?:y|ies)|vacanc(?:y|ies)|positions?|roles?|listings?|postings?|alerts?)\b|\b(?:remote|online|virtual|flexible|student|campus|paid|personal|administrative|admin|data[\s\p{Z}]{1,}entry|clerical|bookkeep\w{0,})[\s\p{Z}]{1,}(?:jobs?|positions?|roles?|work|employment|assistants?)\b|\b(?:employment|career|work|job)[\s\p{Z}]{1,}opportunit(?:y|ies)\b|\bpositions?[\s\p{Z}]{1,}(?:available|open|offers?|title)\b|\bpositions?[\s\p{Z}]{1,}(?:is|are)[\s\p{Z}]{1,}(?:now[\s\p{Z}]{1,})?(?:open|available)\b|\b(?:we|i)[\s\p{Z}]{1,}(?:are|am|[''’]m|[''’]re)[\s\p{Z}]{1,}(?:currently[\s\p{Z}]{1,})?(?:hiring|recruiting|seeking|looking[\s\p{Z}]{1,}for)\b|\bwe[''’]re[\s\p{Z}]{1,}(?:hiring|recruiting|seeking)\b|\bhiring\b|\bvacanc(?:y|ies)\b|\brecruit(?:ing|ment)\b|\b(?:apply|application)[\s\p{Z}]{1,}(?:now|here|below|today|link|form|via|using|through)\b|\bseeking[\s\p{Z}]{1,}(?:an?[\s\p{Z}]{1,})?(?:\w{1,}[\s\p{Z}]{1,}){0,3}(?:student|individual|candidate|person|assistant)s?\b|\bto[\s\p{Z}]{1,}apply\b|\bclick[\s\p{Z}]{1,}(?:here|below|the[\s\p{Z}]{1,}link)\b|\bwork(?:ing)?[\s\p{Z}]{0,}-?[\s\p{Z}]{0,}(?:from|at)[\s\p{Z}]{0,}-?[\s\p{Z}]{0,}home\b|\bsalary\b|\bwages?\b|\bcompensation\b|\bweekly[\s\p{Z}]{1,}pay(?:ment)?\b|\$[\s\p{Z}]?\d{2,4}(?:\.\d{2})?[\s\p{Z}]{0,}(?:weekly|per[\s\p{Z}]{1,}week|/[\s\p{Z}]{0,}week|a[\s\p{Z}]{1,}week|bi-?weekly)|\$[\s\p{Z}]?\d{2,3}(?:\.\d{2})?[\s\p{Z}]{0,}(?:/[\s\p{Z}]{0,}|per[\s\p{Z}]{1,}|an?[\s\p{Z}]{1,})(?:hr|hour)\b|\bsubmit\w{0,3}[\s\p{Z}]{1,}(?:your|their|an?|the)[\s\p{Z}]{1,}applications?\b|\bapplications?[\s\p{Z}]{1,}(?:will[\s\p{Z}]{1,})?(?:close|closes|closing)\b|\b(?:selected|successful)[\s\p{Z}]{1,}(?:candidates?|applicants?|individuals?)\b|\binterested[\s\p{Z}]{1,}in[\s\p{Z}]{1,}applying\b|\bposition[\s\p{Z}]{1,}(?:is|has[\s\p{Z}]{1,}been)[\s\p{Z}]{1,}filled\b)')) `
+  -Quarantine $true `
+  -SetAuditSeverity Medium -Comments "LIB 04 pattern 2"
+
+# PH04A  Marks internal priority group mail that matches the first part time pattern.
+# Source: LIB 08 pattern 1   Pattern characters: 2,959
+New-TransportRule -Name "PH 04A Part time scam stage 1" -Mode Audit -Priority ($prio++) `
+  -FromMemberOf $PriorityGroup `
+  -SentToScope InOrganization `
+  -SubjectOrBodyMatchesPatterns (P @('(?:\b(?:personal|executive|administrative|admin|virtual|office|student|digital|business|remote|online|marketing|social[\s\u00a0]{1,}media|research|project|operations?|data[\s\u00a0]{1,}entry|clerical)[\s\u00a0]{1,}(?:\w{1,}[\s\u00a0]{1,})?assis?t[ae]nts?|personal[\s\u00a0]{1,}assis?t[ae]nce|assis?t[ae]nts?[\s\u00a0]{0,}(?:/|&|&amp;|and)[\s\u00a0]{0,}(?:bookkeep(?:er|ing)|errands?)|assis?t[ae]nts?[\s\u00a0]{1,}(?:for|to)[\s\u00a0]{1,}(?:staffs?|students|faculty|professors?|a[\s\u00a0]{1,}professor|the[\s\u00a0]{1,}dean)|bookkeep(?:er|ing)|\berrands?\b|earn[\s\u00a0]{1,}(?:some[\s\u00a0]{1,})?extra[\s\u00a0]{1,}(?:income|cash|money)|minimal[\s\u00a0]{1,}time[\s\u00a0]{1,}commitment|set[\s\u00a0]{1,}your[\s\u00a0]{1,}own[\s\u00a0]{1,}(?:schedule|hours)|work[\s\u00a0]{1,}from[\s\u00a0]{1,}anywhere|flexible[\s\u00a0]{1,}work[\s\u00a0]{1,}arrangements?|from[\s\u00a0]{1,}the[\s\u00a0]{1,}comfort[\s\u00a0]{1,}of[\s\u00a0]{1,}your[\s\u00a0]{1,}(?:own[\s\u00a0]{1,})?home|campus[\s\u00a0]{1,}employment[\s\u00a0]{1,}opportunit(?:y|ies)|\b(?:personal|mystery|secret|virtual|online|remote)[\s\u00a0]{1,}(?:\w{1,}[\s\u00a0]{1,})?shoppers?\b|\b(?:no[\s\u00a0]{1,}(?:prior[\s\u00a0]{1,}|previous[\s\u00a0]{1,})?experience|experience[\s\u00a0]{1,}is[\s\u00a0]{1,}not)[\s\u00a0]{1,}(?:is[\s\u00a0]{1,})?(?:necessary|needed|required)\b|\bhours[\s\u00a0]{1,}(?:are[\s\u00a0]{1,}|is[\s\u00a0]{1,})?most[\s\u00a0]{1,}convenient[\s\u00a0]{1,}for[\s\u00a0]{1,}you\b|boost[\s\u00a0]{1,}your[\s\u00a0]{1,}income|(?:extra|additional|side)[\s\u00a0]{1,}income|fit(?:s|ting)?[\s\u00a0]{1,}(?:seamlessly[\s\u00a0]{1,})?around[\s\u00a0]{1,}your|\bemail[\s\u00a0]{1,}community\b|\bboard[\s\u00a0]{1,}associates?\b|\b(?:cover|pay[\s\u00a0]{1,}for|support(?:ing)?|help[\s\u00a0]{1,}(?:with|cover))[\s\u00a0]{1,}(?:all[\s\u00a0]{1,}(?:of[\s\u00a0]{1,})?)?your[\s\u00a0]{1,}(?:[\w-]{1,}[\s\u00a0]{1,}){0,3}(?:expenses|bills)\b|\bat[\s\u00a0]{1,}your[\s\u00a0]{1,}leisure\b|\b(?:freedom|flexibility)[\s\u00a0]{1,}to[\s\u00a0]{1,}choose\b|\bemployment[\s\u00a0]{1,}office\b[\s\S]{0,120}?\b(?:home|remote|flexib\w{1,})|\bstrictly[\s\u00a0]{1,}(?:an?[\s\u00a0]{1,})?(?:work|remote|online)[\s\u00a0-]{1,}(?:from[\s\u00a0-]{1,}home[\s\u00a0-]{1,})?(?:position|job|role)\b|\bseeking[\s\u00a0]{1,}(?:an?[\s\u00a0]{1,})?(?:[\w,\-]{1,}[\s\u00a0]{1,}){0,6}individual\b|\b(?:part[\s\u00a0-]?time|remote|work[\s\u00a0-]?from[\s\u00a0-]?home)[\s\u00a0]{1,}(?:[\w-]{1,}[\s\u00a0]{1,}){0,4}(?:officer|coordinator|associate|specialist|representative|aide|clerk|administrator|agent|processor)[\s\u00a0]{1,}(?:position|role|job)\b|\b(?:using|with)[\s\u00a0]{1,}an?[\s\u00a0]{1,}alternat(?:e|ive)[\s\u00a0]{1,}e-?mail\b|\bthis[\s\u00a0]{1,}remote[\s\u00a0]{1,}role\b|\bability[\s\u00a0]{1,}to[\s\u00a0]{1,}work[\s\u00a0]{1,}from[\s\u00a0]{1,}home\b|\bpart[\s\u00a0-]{0,}time\b|\bremote(?:ly)?\b|\bflexib(?:le|ility)\b|\bwork(?:ing)?[\s\u00a0-]{1,}(?:from|at)[\s\u00a0-]{1,}home\b|\bassis?t[ae]nts?\b)')) `
+  -ExceptIfFrom $SecurityBypass `
+  -SetHeaderName 'X-Org-Lure' `
+  -SetHeaderValue 'PT1' `
+  -SetAuditSeverity Medium -Comments "LIB 08 pattern 1"
+
+# PH04B  Advances the mark when the second pattern matches.
+# Source: LIB 08 pattern 2   Pattern characters: 617
+New-TransportRule -Name "PH 04B Part time scam stage 2" -Mode Audit -Priority ($prio++) `
+  -HeaderContainsMessageHeader 'X-Org-Lure' `
+  -HeaderContainsWords 'PT1' `
+  -SubjectOrBodyMatchesPatterns (P @('(?:\bjobs?\b|opportunit(?:y|ies)|part[\s\u00a0-]?time|full[\s\u00a0-]?time|employment|\bhiring\b|vacanc(?:y|ies)|recruit(?:ing|ment)|\bpositions?\b[\s\u00a0]{0,}(?:[^:\s\u00a0]|:[\s\u00a0]{0,}(?:(?:[A-Z])|<)|$)|\bsalary\b|\bwages?\b|\$[\s\u00a0]?\d{2,4}(?:\.\d{2})?[\s\u00a0]{0,}(?:weekly|per[\s\u00a0]{1,}week|/[\s\u00a0]{0,}week|a[\s\u00a0]{1,}week|bi-?weekly)|work(?:ing)?[\s\u00a0-]?(?:from|at)[\s\u00a0-]?home|remote[\s\u00a0]{1,}(?:job|position|role|work)|job[\s\u00a0]{1,}placement|\bapply\b|\$[\s\u00a0]?\d{2,3}(?:\.\d{2})?[\s\u00a0]{0,}(?:/[\s\u00a0]{0,}|per[\s\u00a0]{1,}|an?[\s\u00a0]{1,})(?:hr|hour)\b)')) `
+  -SetHeaderName 'X-Org-Lure' `
+  -SetHeaderValue 'PT2' `
+  -SetAuditSeverity Medium -Comments "LIB 08 pattern 2"
+
+# PH04C  Quarantines when all three part time patterns matched.
+# Source: LIB 08 pattern 3   Pattern characters: 3,741
+New-TransportRule -Name "PH 04C Part time scam stage 3" -Mode Audit -Priority ($prio++) `
+  -HeaderContainsMessageHeader 'X-Org-Lure' `
+  -HeaderContainsWords 'PT2' `
+  -SubjectOrBodyMatchesPatterns (P @('(?:\b(?:reply|respond|contact|text|message|e-?mail[\s\u00a0]{1,}(?:me|us)|write|forward|reach[\s\u00a0]{1,}out|send|submit|apply)\w{0,3}\b[\s\S]{0,60}?(?:@|\(at\)|\[at\])[\s\u00a0]?(?:gmail|googlemail|yahoo|ymail|aol|outlook|hotmail|live|msn|icloud|me|mail|proton(?:mail)?|gmx|zoho|yandex)[\s\u00a0]?(?:\.|\(dot\)|\[dot\])[\s\u00a0]?(?:com|net|me|ch|de|ru|co\.uk|ca)\b|member[\s\u00a0]{1,}of[\s\u00a0]{1,}(?:the[\s\u00a0]{1,})?(?:(?:contoso)|university[\s\u00a0]{1,})?board\b|\bthe[\s\u00a0]{1,}board[\s\u00a0]{1,}members\b|\borphan(?:age|ages|s)?[\s\u00a0]{1,}(?:home|care|donations?|children|kids)\b|\b(?:assistance|care|manag\w{0,}|handl\w{0,}|coordinat\w{0,})[\s\u00a0]{1,}(?:\w{1,}[\s\u00a0]{1,}){0,3}orphan|\b(?:just|only)[\s\u00a0]{1,}\d{1,2}[\s\u00a0]{0,}(?:hours?|hrs?)\b(?:[\s\u00a0]{1,}of[\s\u00a0]{1,}(?:work|your[\s\u00a0]{1,}time))?(?:[\s\u00a0]{1,}(?:required|needed))?[\s\u00a0]{1,}(?:a|per|each|every)[\s\u00a0]{1,}(?:day|week)\b|\bno[\s\u00a0]{1,}(?:travel|vehicle|car)(?:[\s\u00a0]{1,}or[\s\u00a0]{1,}(?:travel|vehicle|car))?[\s\u00a0]{1,}(?:is[\s\u00a0]{1,})?(?:needed|required)|whenever[\s\u00a0]{1,}it[\s\u00a0]{1,}suits[\s\u00a0]{1,}you|(?:\$[\s\u00a0]{0,}|\b)(?:[3-9]\d{2}|[1-9],?\d{3})(?:\.\d{2})?[\s\u00a0]{0,}\(?(?:(?:per[\s\u00a0]{1,}|a[\s\u00a0]{1,}|/[\s\u00a0]{0,})week|weekly)[\s\S]{0,250}?\b(?:10|[1-9])[\s\u00a0]{0,}(?:hours?|hrs?)\b(?:[\s\u00a0]{1,}of[\s\u00a0]{1,}(?:work|your[\s\u00a0]{1,}time))?(?:[\s\u00a0]{1,}(?:required|needed))?(?:[\s\u00a0]{1,}(?:per|a|each|every)[\s\u00a0]{1,}|[\s\u00a0]{0,}/[\s\u00a0]{0,})(?:day|week)|\b(?:10|[1-9])[\s\u00a0]{0,}(?:hours?|hrs?)\b(?:[\s\u00a0]{1,}of[\s\u00a0]{1,}(?:work|your[\s\u00a0]{1,}time))?(?:[\s\u00a0]{1,}(?:required|needed))?(?:[\s\u00a0]{1,}(?:per|a|each|every)[\s\u00a0]{1,}|[\s\u00a0]{0,}/[\s\u00a0]{0,})(?:day|week)[\s\S]{0,250}?(?:\$[\s\u00a0]{0,}|\b)(?:[3-9]\d{2}|[1-9],?\d{3})(?:\.\d{2})?[\s\u00a0]{0,}\(?(?:(?:per[\s\u00a0]{1,}|a[\s\u00a0]{1,}|/[\s\u00a0]{0,})week|weekly)|\b(?:1[7-9]\d|[2-9]\d{2}|\d{4,})[\s\u00a0]{0,}hours?[\s\u00a0]{1,}(?:a|per)[\s\u00a0]{1,}week\b|\beverything[\s\u00a0]{1,}about[\s\u00a0]{1,}(?:the[\s\u00a0]{1,})?(?:job|position|employment|offer|opportunity)[\s\u00a0]{1,}has[\s\u00a0]{1,}been[\s\u00a0]{1,}(?:checked|verified|vetted|confirmed)\b|\b100[\s\u00a0]{0,}%[\s\u00a0]{0,}(?:genuine|legit(?:imate)?|real|guaranteed|safe|authentic)\b|\b(?:completely|totally|fully)[\s\u00a0]{1,}(?:genuine|legit(?:imate)?)\b|member[\s\u00a0]{1,}of[\s\u00a0]{1,}(?:the[\s\u00a0]{1,})?(?:school|university|college|(?:contoso))[''’]?s?[\s\u00a0]{1,}alumni\b|\bboard[\s\u00a0]{1,}(?:associates?|members?|representatives?)[\s\u00a0]{1,}(?:from|of|at)[\s\u00a0]{1,}(?:the[\s\u00a0]{1,})?(?:contoso)\b|\b(?:text[\s\u00a0]{1,}me|whats[\s\u00a0]{0,}app|telegram)\b[\s\S]{0,40}?\(?\d{3}\)?[\s\u00a0.-]{0,2}\d{3}[\s\u00a0.-]{0,2}\d{4}\b|\b(?:wa|t)\.me/|\bmobile[\s\u00a0]{1,}deposit\b|\bdeposit[\s\u00a0]{1,}(?:the|a|this)[\s\u00a0]{1,}che(?:ck|que)\b|\b(?:do[\s\u00a0]{1,}not|don[''’]?t)[\s\u00a0]{1,}(?:[\"“]?double[\s\u00a0-]{0,}submit|apply[\s\u00a0]{1,}twice)|\b(?:don[''’]?t|do[\s\u00a0]{1,}not|no[\s\u00a0]{1,}need[\s\u00a0]{1,}to)[\s\u00a0]{1,}(?:need[\s\u00a0]{1,}to[\s\u00a0]{1,})?(?:travel|drive)[\s\u00a0]{1,}or[\s\u00a0]{1,}(?:own|have)[\s\u00a0]{1,}a[\s\u00a0]{1,}(?:car|vehicle)\b|\bas[\s\u00a0]{1,}little[\s\u00a0]{1,}as[\s\u00a0]{1,}(?:one|two|an?|1|2)[\s\u00a0]{1,}hours?\b|\b(?:[1-5]|one|two|three)[\s\u00a0]{0,}(?:hours?|hrs?)[\s\u00a0]{0,}(?:and[\s\u00a0]{1,})?(?:\d{1,2}|fifteen|thirty|forty[\s\u00a0-]{0,}five)[\s\u00a0]{0,}min(?:ute)?s?\b[\s\u00a0]{0,}(?:a|per|each|every|/)[\s\u00a0]{0,}day\b|\bworking[\s\u00a0]{1,}hours?[\s\u00a0]{0,}[:\-–—]{0,}[\s\u00a0]{0,}(?:[1-5]|one|two|three)[\s\u00a0]{0,}(?:hours?|hrs?)\b)')) `
+  -Quarantine $true `
+  -SetAuditSeverity Medium -Comments "LIB 08 pattern 3"
+
+# PH05  Adds [EXTERNAL] to share notices sent from outside that copy an outside address.
+# Source: LIB 19   Pattern characters: 58
+New-TransportRule -Name "PH 05 File share notices that copy an outside address" -Mode Audit -Priority ($prio++) `
+  -FromScope NotInOrganization `
+  -FromAddressMatchesPatterns (P @('no-reply@sharepointonline\.com')) `
+  -HeaderMatchesMessageHeader 'Cc' `
+  -HeaderMatchesPatterns (P @('@')) `
+  -ExceptIfHeaderMatchesMessageHeader 'Cc' `
+  -ExceptIfHeaderMatchesPatterns (P @('@contoso\.com')) `
+  -PrependSubject '[EXTERNAL] ' `
+  -SetAuditSeverity Medium -Comments "LIB 19"
+
+# PH06  Sends mail from throwaway hostnames on low cost top level domains to Junk.
+# Source: LIB 18   Pattern characters: 114
+New-TransportRule -Name "PH 06 Throwaway sender hostnames" -Mode Audit -Priority ($prio++) `
+  -FromScope NotInOrganization `
+  -HeaderMatchesMessageHeader 'From' `
+  -HeaderMatchesPatterns (P @('\<\w{1,2}\d*\.\w{1,3}\.\w+\.(pro|xyz|one|club|shop|online|store|today|live|com\.br|com\.mx|site|life|homes|info)\>')) `
+  -ExceptIfSenderDomainIs $ApprovedSenderDomains `
+  -SetSCL 6 `
+  -SetAuditSeverity Medium -Comments "LIB 18"
+
+# Verify
+Get-TransportRule | Where-Object Name -like "PH *" | Format-Table Name,Priority,Mode,State
+</script>
+  <script type="text/plain" id="kql-source">// Microsoft Defender XDR custom detection rules for phishing subjects
+// Companion to the Phishing and Spam Protection guide
+// Configured for acpsd.net, student.acpsd.net, and students.acpsd.net.
+// Priority group pattern @students?\\.acpsd\\.net$ matches both student.acpsd.net and students.acpsd.net.
+// Create each in Defender portal > Hunting > Custom detection rules. Frequency: Continuous (NRT).
+// Required output columns for email actions: NetworkMessageId and RecipientEmailAddress.
+
+// KD01  Priority group account and credential subjects
+// Source: LIB 02, all 19 subject patterns
+// Action: Delete email, Soft delete
+EmailEvents
+| where (EmailDirection in ("Intra-org", "Outbound") and SenderFromAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+    or (EmailDirection == "Intra-org" and RecipientEmailAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+| where Subject matches regex "(?i)(?:\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})\\b[^\\n]{0,80}?\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b[^\\n]{0,80}?\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)|\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})\\b[^\\n]{0,80}?\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[^\\n]{0,80}?\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})|\\b(?:re-?)?(?:validat\\w{0,}|verif\\w{0,}|confirm)[\\s\\x{00a0}]{1,}(?:your[\\s\\x{00a0}]{1,})?(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,2}(?:e-?mail|account|mailbox|portal|login|credentials?)\\b[^\\n]{0,80}?\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b)"
+    or Subject matches regex "(?i)(?:\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b[^\\n]{0,80}?\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[^\\n]{0,80}?\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})|\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b[^\\n]{0,80}?\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})\\b[^\\n]{0,80}?\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)|\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[^\\n]{0,80}?\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b[^\\n]{0,80}?\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})|\\b(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[^\\n]{0,80}?\\b(?:e-?mail|account|mailbox|portal|login|credentials?)[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,1}(?:validat\\w{0,}|re-?validat\\w{0,}|verif\\w{0,}|re-?verif\\w{0,}|confirm\\w{0,}|reactivat\\w{0,}|authenticat\\w{0,})\\b[^\\n]{0,80}?\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})|\\b(?:urgent(?:ly)?|important|final|immediate(?:ly)?|mandatory|compulsory|required|requirement|action|attention|notice|notification|alert|warning|deadline|reminder|last[\\s\\x{00a0}]{1,}chance|act[\\s\\x{00a0}]{1,}now|time[\\s\\x{00a0}-]{0,}sensitive|expir\\w{1,}|suspen\\w{1,}|deactivat\\w{1,}|terminat\\w{1,})\\b[^\\n]{0,80}?\\b(?:re-?)?(?:validat\\w{0,}|verif\\w{0,}|confirm)[\\s\\x{00a0}]{1,}(?:your[\\s\\x{00a0}]{1,})?(?:(?:acpsd|aiken\\s*county)|college|university|school|campus)\\b[\\s\\x{00a0}]{0,}(?:[\\w-]{1,}[\\s\\x{00a0}]{1,}){0,2}(?:e-?mail|account|mailbox|portal|login|credentials?)\\b)"
+    or Subject matches regex "(?i)^\\W{0,}(?:(?:new|important|urgent|final|completed|action\\s{0,}required|please\\s{0,}review|reminder)\\W{0,})?(?:(?:(?:acpsd|aiken\\s*county))\\W{0,}(?:students?\\W{0,})?(?:e[\\s-]{0,})?signed\\W{0,}(?:doc|docs|document|documents|file|files|pdf)\\b|(?:(?:acpsd|aiken\\s*county))\\W{0,}(?:doc|docs|document|documents|file|files|pdf)\\W{0,}(?:has\\s{0,}been\\s{0,}|was\\s{0,}|is\\s{0,})?(?:e[\\s-]{0,})?signed\\b|(?:e[\\s-]{0,})?signed\\W{0,}(?:doc|docs|document|documents|file|files|pdf)\\W{0,}(?:(?:from|for|by|via|to)\\s{1,})?(?:(?:acpsd|aiken\\s*county))\\b|(?:doc|docs|document|documents|file|files|pdf)\\W{0,}(?:has\\s{0,}been\\s{0,}|was\\s{0,})?(?:e[\\s-]{0,})?signed\\W{0,}(?:(?:from|for|by|via)\\s{1,})?(?:(?:acpsd|aiken\\s*county))\\b)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:(?:urgent(?:ly)?|immediate(?:ly)?)\\s*(?:now)?\\s*[!]{1,}|(?:re-?)?(?:validate|verify|confirm)\\s+your\\s+(?:account|e-?mail|login|credentials)\\s*[!.]*)\\s*$"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:please\\s+)?(?:protect|secure|safeguard)\\s+your\\s+(?:acpsd|aiken\\s*county)\\b\\s+(?:e-?mail|account|portal)\\b"
+    or Subject matches regex "(?i)^[\\s!]*(?:\\[external\\]\\s*)?(?:(?:action\\s+now|canvass|urgent\\s+attention\\s+required|account\\s+termination\\s+notification|(?:important|urgent|final)\\s+notice)[\\s!.]*$|urgent\\s+notice\\s*[-–—:]\\s*action\\s+needed|urgent\\s+account\\s+(?:verification|validation)|(?:final\\s+notice\\s*[-–—:]\\s*)?(?:your\\s+)?(?:acpsd|aiken\\s*county)\\s+(?:\\w+\\s+){0,4}(?:e-?mail|account)\\s+(?:\\w+\\s+){0,4}(?:validation|verification|terminat\\w*|important\\s+notice)|(?:your\\s+)?(?:acpsd|aiken\\s*county)\\b.{0,60}\\bact(?:ion)?\\s+(?:required\\s+)?now|it\\s+security\\s+alert\\s*[-–—:]\\s*action\\s+required|(?:highly\\s+)?(?:important\\s*[:\\-–—]\\s*)?mandatory\\s+(?:e-?mail|account)\\s+(?:verification|validation)|avoid\\s+loo?sing\\s+access|action\\s+required\\s*:\\s*verify\\s+your\\s+(?:google|microsoft|(?:acpsd|aiken\\s*county)|student|e-?mail)\\s+account|service\\s+request\\s*#\\s*\\d+\\s*[-–—:]\\s*[\"“]?\\s*account\\s+(?:termination|suspension|deactivation)|(?:acpsd|aiken\\s*county)\\s*\\(?\\s*!{2,}\\s*important\\s+update)"
+    or Subject matches regex "(?i)^\\s*(?:(?:urgent(?:ly)?|immediate(?:ly)?|important)\\s*[:!,\\-–—]?\\s*(?:action|response|attention)\\s*[:!,\\-–—]?\\s*(?:is\\s+)?(?:required|needed)|(?:urgent(?:ly)?|immediate(?:ly)?|important)\\s*[:!,\\-–—]?\\s*(?:is\\s+)?(?:required|needed)\\s*[:!,\\-–—]?\\s*(?:action|response|attention)|(?:action|response|attention)\\s*[:!,\\-–—]?\\s*(?:urgent(?:ly)?|immediate(?:ly)?|important)\\s*[:!,\\-–—]?\\s*(?:is\\s+)?(?:required|needed)|(?:action|response|attention)\\s*[:!,\\-–—]?\\s*(?:is\\s+)?(?:required|needed)\\s*[:!,\\-–—]?\\s*(?:urgent(?:ly)?|immediate(?:ly)?|important)|(?:is\\s+)?(?:required|needed)\\s*[:!,\\-–—]?\\s*(?:action|response|attention)\\s*[:!,\\-–—]?\\s*(?:urgent(?:ly)?|immediate(?:ly)?|important)|(?:is\\s+)?(?:required|needed)\\s*[:!,\\-–—]?\\s*(?:urgent(?:ly)?|immediate(?:ly)?|important)\\s*[:!,\\-–—]?\\s*(?:action|response|attention))\\s*[.!]*\\s*$"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:\\w+\\s+){0,3}(?:update|upgrade|verif\\w*|validat\\w*)\\s+(?:is\\s+)?(?:required|needed)\\s+to\\s+(?:maintain|keep|retain|avoid\\s+los\\w*)\\s+(?:your\\s+)?(?:\\w+\\s+){0,2}access"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:your\\s+)?(?:acpsd|aiken\\s*county)\\b\\s+(?:\\w+\\s+){0,3}(?:e-?mail|account|portal)\\s+(?:\\w+\\s+){0,2}(?:update|upgrade|reactivation|confirmation)\\s+(?:is\\s+)?(?:required|needed|mandatory)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:acpsd|aiken\\s*county)\\b\\s+timely\\s+warning[^\\p{L}\\p{N}]*$"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:acpsd|aiken\\s*county)\\b\\s+college\\s+final\\s+(?:notification|notice|warning)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?deadline\\W+(?:\\d{1,2}[/.\\-]\\d{1,2}[/.\\-]\\d{2,4}\\W+)?(?:acpsd|aiken\\s*county)\\b.{0,40}?\\bfinal\\s+(?:notification|notice|warning)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:(?:acpsd|aiken\\s*county)\\b[\\s(]*!{2,}\\s*important\\s+(?:update|notice)|avoid\\s+loo?sing\\s+access)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:final\\s+notice\\W+)?(?:your\\s+)?(?:acpsd|aiken\\s*county)\\b\\s+(?:\\w+\\s+){0,4}(?:e-?mail|account|portal)\\s+(?:\\w+\\s+){0,5}(?:validation|verification|terminat\\w*|important\\s+notice)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:(?:required|mandatory|compulsory|urgent|immediate)\\s+(?:acpsd|aiken\\s*county)\\b\\s+(?:e-?mail|account|student|portal)\\s+(?:verification|validation)|(?:urgent|immediate|mandatory)\\s+(?:e-?mail|account)\\s+(?:verification|validation)(?:\\s+(?:required|needed|notice))?[\\s!.]*$)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:(?:highly\\s+)?important\\W+)?(?:required|mandatory|compulsory|urgent|immediate)\\s+(?:(?:acpsd|aiken\\s*county)\\b\\s+)?(?:e-?mail|account|student|portal)\\s+(?:verification|validation|confirmation)\\s+(?:required\\s+)?for\\s+(?:all\\s+)?(?:(?:acpsd|aiken\\s*county)\\b\\s+)?(?:students?|staff|users?|faculty|employees)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:action\\s+(?:requir\\w*|needed)\\W+(?:please\\s+)?(?:re-?)?(?:validate|verify|confirm|reactivate)\\s+your\\s+(?:(?:acpsd|aiken\\s*county)\\b|google|microsoft|school|student|e-?mail|account)|(?:re-?)?(?:validate|verify|confirm)\\s+your\\s+(?:acpsd|aiken\\s*county)\\b(?:\\s+(?:e-?mail|account|portal|login))?\\W+now)"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:your\\s+)?(?:acpsd|aiken\\s*county)\\b.{0,60}?\\b(?:act(?:ion)?\\s+(?:requir\\w*\\s+)?now|action\\s+requir\\w*\\s*!{2,})"
+    or Subject matches regex "(?i)^[^\\p{L}\\p{N}]*(?:\\[external\\][^\\p{L}\\p{N}]*)?(?:acpsd|aiken\\s*county)\\b\\W+action\\s+(?:requir\\w*|needed)"
+| project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, EmailDirection, Subject
+
+// KD02  Priority group job offer subjects
+// Source: LIB 03, all 4 subject patterns
+// Action: Delete email, Soft delete
+EmailEvents
+| where (EmailDirection in ("Intra-org", "Outbound") and SenderFromAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+    or (EmailDirection == "Intra-org" and RecipientEmailAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+| where Subject matches regex "(?i)(?:\\b(?:acpsd|aiken\\s*county)\\b.{0,60}?\\b(?:j[o0]bs?|employment|opportunit(?:y|ies)|positions?|vacanc(?:y|ies)|hiring|recruit\\w{0,}|career|internships?|gigs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|remote|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home)\\b|\\b(?:j[o0]bs?|employment|opportunit(?:y|ies)|positions?|vacanc(?:y|ies)|hiring|recruit\\w{0,}|career|internships?|gigs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|remote|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home)\\b.{0,60}?\\b(?:acpsd|aiken\\s*county)\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:(?:don\\W{0,2}t|do[\\W_]{1,}not)[\\W_]{1,}miss[\\W_]{1,}(?:the|this|our|your)|new|hot|great|amazing|exciting|urgent|students?|campus|online|remote|pt|p[a@4]rt[\\W_]{0,3}t[i1!l]me)[\\W_]{1,}){0,3}j[o0]bs?[\\W_]{1,3}(?:offers?|opportunit(?:y|ies)|alerts?|vacanc(?:y|ies)|openings?)(?:[\\W_]{1,}(?:for|to)[\\W_]{1,}(?:all[\\W_]{1,})?(?:(?:acpsd|aiken\\s*county)[\\W_]{1,})?students?)?[\\s.]{0,}!|^[\\W_]{0,}j[o0][\\W_]{1,3}offers?[\\W_]{0,}$|\\bdon\\W{0,2}t[\\W_]{1,}miss\\b.{0,30}?\\bj[o0]bs?\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:[a-eg-qs-z0-9]\\w{0,}|r|r[a-df-z0-9_]\\w{0,}|re\\w{1,}|f|f[a-vx-z0-9_]\\w{0,}|fw[a-ce-z0-9_]\\w{0,}|fwd\\w{1,})\\b.{0,80}?)?\\bpersonal[\\W_]{0,3}assis?t[ae]nts?\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:[a-eg-qs-z0-9]\\w{0,}|r|r[a-df-z0-9_]\\w{0,}|re\\w{1,}|f|f[a-vx-z0-9_]\\w{0,}|fw[a-ce-z0-9_]\\w{0,}|fwd\\w{1,})\\b.{0,80}?)?\\b(?:administrative|admin|virtual|executive|remote)[\\W_]{1,3}assis?t[ae]nts?\\b.{0,30}?(?:\\basap\\b|!|\\bneeded\\s{0,}$|\\bwanted\\b|\\bvacanc)|\\{[^}]{0,60}?\\b(?:assis?t[ae]nt|position|j[o0]b|role|vacancy)s?\\b[^}]{0,60}?\\}|\\bwork[\\W_]{1,}(?:at|from)[\\W_]{1,}your[\\W_]{1,}(?:own[\\W_]{1,})?convenience\\b|\\bget[\\W_]{1,}(?:an?[\\W_]{1,})?(?:weekly|bi[\\W_]{0,1}weekly)[\\W_]{1,}(?:stipend|allowance|pay(?:ment|check)?|income|salary)s?\\b|\\bget[\\W_]{1,}paid[\\W_]{1,}(?:weekly|bi[\\W_]{0,1}weekly)[\\W_]{1,}with[\\W_]{1,}\\$|\\bget[\\W_]{1,}paid[\\W_]{1,}\\$[\\s\\p{Z}]{0,}\\d|\\bweekly[\\W_]{1,}(?:stipend|allowance)[\\W_]{1,}(?:of[\\W_]{1,})?\\$[\\s\\p{Z}]{0,}\\d|\\bweekly[\\W_]{1,}allowance\\b|\\$[\\s\\p{Z}]{0,}(?:[2-9]\\d{2}|[1-9],?\\d{3})(?:\\.\\d{2})?[\\s\\p{Z}]{0,}(?:/[\\s\\p{Z}]{0,}w(?:ee)?k|per[\\s\\p{Z}]{1,}week|a[\\s\\p{Z}]{1,}week|weekly)\\b.{0,60}?\\b(?:j[o0]bs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|positions?|remote|work[\\W_]{0,3}from[\\W_]{0,3}home|vacanc(?:y|ies))\\b|\\b(?:j[o0]bs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|positions?|remote|work[\\W_]{0,3}from[\\W_]{0,3}home|vacanc(?:y|ies)|recruitment|hiring)\\b.{0,60}?\\$[\\s\\p{Z}]{0,}(?:[2-9]\\d{2}|[1-9],?\\d{3})(?:\\.\\d{2})?[\\s\\p{Z}]{0,}(?:/[\\s\\p{Z}]{0,}w(?:ee)?k|per[\\s\\p{Z}]{1,}week|a[\\s\\p{Z}]{1,}week|weekly)\\b|\\borphan\\w{0,}\\b.{0,60}?(?:\\$|\\b(?:assistance|assistants?|allowance|stipend|weekly|paid|pay|job|position|hiring|recruit\\w{0,}|vacanc(?:y|ies))\\b)|(?:\\$|\\b(?:allowance|stipend|weekly|paid|job|position|hiring|vacanc(?:y|ies))\\b).{0,60}?\\borphan|\\b(?:acpsd|aiken\\s*county)\\b.{0,40}?\\boffers?[\\W_]{0,}$|\\bapproved[\\W_]{1,}(?:(?:j[o0]b|p[a@4]rt[\\W_]{0,3}t[i1!l]me|position|employment|work)[\\W_]{1,})?offers?\\b[\\s.]{0,}!)"
+    or Subject matches regex "(?i)(?:\\b(?:acpsd|aiken\\s*county)\\b.{0,60}?\\b(?:j[o0]bs?|employment|opportunit(?:y|ies)|positions?|vacanc(?:y|ies)|hiring|recruit\\w{0,}|career|internships?|gigs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|remote|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home)\\b|\\b(?:j[o0]bs?|employment|opportunit(?:y|ies)|positions?|vacanc(?:y|ies)|hiring|recruit\\w{0,}|career|internships?|gigs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|remote|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home)\\b.{0,60}?\\b(?:acpsd|aiken\\s*county)\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:(?:don\\W{0,2}t|do[\\W_]{1,}not)[\\W_]{1,}miss[\\W_]{1,}(?:the|this|our|your)|new|hot|great|amazing|exciting|urgent|students?|campus|online|remote|pt|p[a@4]rt[\\W_]{0,3}t[i1!l]me)[\\W_]{1,}){0,3}j[o0]bs?[\\W_]{1,3}(?:offers?|opportunit(?:y|ies)|alerts?|vacanc(?:y|ies)|openings?)(?:[\\W_]{1,}(?:for|to)[\\W_]{1,}(?:all[\\W_]{1,})?(?:(?:acpsd|aiken\\s*county)[\\W_]{1,})?students?)?[\\s.]{0,}!|^[\\W_]{0,}j[o0][\\W_]{1,3}offers?[\\W_]{0,}$|\\bdon\\W{0,2}t[\\W_]{1,}miss\\b.{0,30}?\\bj[o0]bs?\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:[a-eg-qs-z0-9]\\w{0,}|r|r[a-df-z0-9_]\\w{0,}|re\\w{1,}|f|f[a-vx-z0-9_]\\w{0,}|fw[a-ce-z0-9_]\\w{0,}|fwd\\w{1,})\\b.{0,80}?)?\\bpersonal[\\W_]{0,3}assis?t[ae]nts?\\b|^[\\W_]{0,}(?:external[\\W_]{1,})?(?:(?:[a-eg-qs-z0-9]\\w{0,}|r|r[a-df-z0-9_]\\w{0,}|re\\w{1,}|f|f[a-vx-z0-9_]\\w{0,}|fw[a-ce-z0-9_]\\w{0,}|fwd\\w{1,})\\b.{0,80}?)?\\b(?:administrative|admin|virtual|executive|remote)[\\W_]{1,3}assis?t[ae]nts?\\b.{0,30}?(?:\\basap\\b|!|\\bneeded\\s{0,}$|\\bwanted\\b|\\bvacanc)|\\{[^}]{0,60}?\\b(?:assis?t[ae]nt|position|j[o0]b|role|vacancy)s?\\b[^}]{0,60}?\\}|\\bwork[\\W_]{1,}(?:at|from)[\\W_]{1,}your[\\W_]{1,}(?:own[\\W_]{1,})?convenience\\b|\\bget[\\W_]{1,}(?:an?[\\W_]{1,})?(?:weekly|bi[\\W_]{0,1}weekly)[\\W_]{1,}(?:stipend|allowance|pay(?:ment|check)?|income|salary)s?\\b|\\bget[\\W_]{1,}paid[\\W_]{1,}(?:weekly|bi[\\W_]{0,1}weekly)[\\W_]{1,}with[\\W_]{1,}\\$|\\bget[\\W_]{1,}paid[\\W_]{1,}\\$[\\s\\p{Z}]{0,}\\d|\\bweekly[\\W_]{1,}(?:stipend|allowance)[\\W_]{1,}(?:of[\\W_]{1,})?\\$[\\s\\p{Z}]{0,}\\d|\\bweekly[\\W_]{1,}allowance\\b|\\$[\\s\\p{Z}]{0,}(?:[2-9]\\d{2}|[1-9],?\\d{3})(?:\\.\\d{2})?[\\s\\p{Z}]{0,}(?:/[\\s\\p{Z}]{0,}w(?:ee)?k|per[\\s\\p{Z}]{1,}week|a[\\s\\p{Z}]{1,}week|weekly)\\b.{0,60}?\\b(?:j[o0]bs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|positions?|remote|work[\\W_]{0,3}from[\\W_]{0,3}home|vacanc(?:y|ies))\\b|\\b(?:j[o0]bs?|assis?t[ae]nts?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|positions?|remote|work[\\W_]{0,3}from[\\W_]{0,3}home|vacanc(?:y|ies)|recruitment|hiring)\\b.{0,60}?\\$[\\s\\p{Z}]{0,}(?:[2-9]\\d{2}|[1-9],?\\d{3})(?:\\.\\d{2})?[\\s\\p{Z}]{0,}(?:/[\\s\\p{Z}]{0,}w(?:ee)?k|per[\\s\\p{Z}]{1,}week|a[\\s\\p{Z}]{1,}week|weekly)\\b|\\borphan\\w{0,}\\b.{0,60}?(?:\\$|\\b(?:assistance|assistants?|allowance|stipend|weekly|paid|pay|job|position|hiring|recruit\\w{0,}|vacanc(?:y|ies))\\b)|(?:\\$|\\b(?:allowance|stipend|weekly|paid|job|position|hiring|vacanc(?:y|ies))\\b).{0,60}?\\borphan)"
+    or Subject matches regex "(?i)^[\\W_]{0,}(?:(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)[\\W_]{1,}){0,}?(?:j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me)[\\W_]{1,}(?:(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)[\\W_]{1,}){0,}?(?:p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|(?:acpsd|aiken\\s*county))(?:[\\W_]{1,}(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)){0,}[\\W_]{0,}$"
+    or Subject matches regex "(?i)^[\\W_]{0,}(?:(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)[\\W_]{1,}){0,}?(?:p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|(?:acpsd|aiken\\s*county))[\\W_]{1,}(?:(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)[\\W_]{1,}){0,}?(?:j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me)(?:[\\W_]{1,}(?:(?:acpsd|aiken\\s*county)|p[a@4]rt[\\W_]{0,3}t[i1!l]me|pt|remote(?:ly)?|work[\\W_]{0,3}(?:from|at)[\\W_]{0,3}home|wfh|online|virtual|flexible|personal|administrative|admin|executive|stipends?|allowances?|urgent(?:ly)?|asap|hot|lucrative|legit|easy|side|extra|j[o0]bs?|work|employment|positions?|roles?|opportunit(?:y|ies)|vacanc(?:y|ies)|openings?|hiring|recruit(?:ment|ing)?|assis?t[ae]nts?|gigs?|offers?|p[a@4]rt[\\W_]{0,3}t[i1!l]me|paid|salary|immediate(?:ly)?|students?|campus|on|off|for|at|the|a|an|of|and|n|with|in|to|from|our|now|today|available|open|needed|wanted|apply|great|amazing|exciting|dedicated|reliable|motivated|announcements?|please|read|don|dont|t|do|not|miss|this|home|external|university|college|careers?|(?:bi[\\W_]{0,1})?weekly|week|wk|per|earn|get|is|all|attention|only|limited|here|\\$\\d{1,6}(?:[.,]\\d{1,3})?|usd)){0,}[\\W_]{0,}$"
+| project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, EmailDirection, Subject
+
+// KD03  Priority group campaign subjects
+// Source: LIB 01, the 17 subject patterns
+// Action: Delete email, Soft delete
+EmailEvents
+| where (EmailDirection in ("Intra-org", "Outbound") and SenderFromAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+    or (EmailDirection == "Intra-org" and RecipientEmailAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+| where Subject matches regex "(?i)^\\W*(?:(?:re|fwd?|subject)\\s*:\\s*)*(?:(?:final|last|second|2nd|third|3rd)[\\W_]{0,3}(?:notice|warning|reminder)[\\W_]{0,10})?(?:urgent[\\W_]{0,10})?(?:terminat(?:e|ed|ion)|suspen(?:d|ded|sion)|de-?activat(?:e|ed|ion)|clos(?:e|ed|ure)|expir(?:e|ed|es|y|ation)|disabl(?:e|ed)|delet(?:e|ed|ion)|lock(?:ed)?|block(?:ed)?|shut[\\W_]{0,3}down|archiv(?:e|ed))[\\W_]{0,3}(?:of[\\W_]{0,3})?(?:(?:your|the)[\\W_]{0,3}){0,2}(?:(?:office|microsoft|o)[\\W_]{0,3}365[\\W_]{0,3}|365[\\W_]{0,3}|e-?mail[\\W_]{0,3}|school[\\W_]{0,3}|university[\\W_]{0,3}|student[\\W_]{0,3}|webmail[\\W_]{0,3}|outlook[\\W_]{0,3}){0,3}(?:account|e-?mail|mailbox|inbox|access|password|credentials)(?:[\\W_]{0,6}(?:notice|notification|warning|alert|required|reminder|act(?:ion)?[\\W_]{0,3}(?:now|required)|today|now|immediately|soon))?\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:(?:re|fwd?|subject)\\s*:\\s*)*(?:(?:final|last|second|2nd|third|3rd)[\\W_]{0,3}(?:notice|warning|reminder)[\\W_]{0,10})?(?:urgent[\\W_]{0,10})?(?:your[\\W_]{0,3})?(?:(?:office|microsoft|o)[\\W_]{0,3}365[\\W_]{0,3}|e-?mail[\\W_]{0,3}|mailbox[\\W_]{0,3}|inbox[\\W_]{0,3}|webmail[\\W_]{0,3}|outlook[\\W_]{0,3}|university[\\W_]{0,3}|school[\\W_]{0,3}|student[\\W_]{0,3}){0,2}(?:account|access|password|credentials|mailbox|e-?mail|inbox)[\\W_]{0,3}(?:(?:will|would|could|may)[\\W_]{0,3}be[\\W_]{0,3}|has[\\W_]{0,3}been[\\W_]{0,3}|is[\\W_]{0,3})?(?:terminat(?:e|ed|ion)|suspen(?:d|ded|sion)|de-?activat(?:e|ed|ion)|clos(?:e|ed|ure)|expir(?:e|ed|es|y|ation)|disabl(?:e|ed)|delet(?:e|ed|ion)|lock(?:ed)?|block(?:ed)?|shut[\\W_]{0,3}down|archiv(?:e|ed)|verification|validation)(?:[\\W_]{0,6}(?:notice|notification|warning|alert|required|reminder|act(?:ion)?[\\W_]{0,3}(?:now|required)|today|now|immediately|soon))?\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:(?:acpsd|aiken\\s*county)\\s*update|canvass|employment\\s*@\\s*(?:acpsd|aiken\\s*county)\\s*campus\\s*(?:opportunity|announcement)|part[\\s-]*time\\s*job\\s*offer|your\\s*(?:acpsd|aiken\\s*county)\\s*(?:urgent\\s*)?(?:update|action))\\W*$"
+    or Subject matches regex "(?i)^\\W*your\\s*(?:acpsd|aiken\\s*county)\\s*(?:urgent\\s*)?(?:update|action)\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:acpsd|aiken\\s*county)\\s*campus\\s*(?:announcement\\s*)?(?:employment|job)\\s*(?:offer|opportunity)"
+    or Subject matches regex "(?i)^\\W*your\\s*(?:acpsd|aiken\\s*county)\\s*(?:urgent\\s*)?update\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:acpsd|aiken\\s*county)\\s*campus\\s*opportunity"
+    or Subject matches regex "(?i)^\\W*it\\s*security\\s*alert\\s*[-–—:]?\\s*action\\s*required"
+    or Subject matches regex "(?i)^\\W*(?:urgent|action|act|final|immediate)\\s*(?:now|notice|required|attention)?\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:part[\\s-]*time|student|remote)\\s*(?:remote\\s*)?job\\s*(?:offer|opportunity)"
+    or Subject matches regex "(?i)^\\W*(?:final\\s*notice\\s*:?\\s*)?(?:acpsd|aiken\\s*county)email\\s*(?:update\\s*)?(?:validation|verification)"
+    or Subject matches regex "(?i)^\\W*(?:acpsd|aiken\\s*county)\\s*email\\s*account\\s*urgent\\s*verification"
+    or Subject matches regex "(?i)\\bact\\s*now\\W*$"
+    or Subject matches regex "(?i)^\\W*(?:(?:acpsd|aiken\\s*county)\\s*)?financial\\s*aid\\s*(?:urgent\\s*)?(?:update|refund|notice|verification|disbursement)\\s*(?:act\\s*now)?\\W*$"
+    or Subject matches regex "(?i)^\\W*urgent\\s*(?:now|notice|action|attention)?\\W*$"
+    or Subject matches regex "(?i)(?:acpsd|aiken\\s*county)\\s*email\\s*update\\s*verification"
+    or Subject matches regex "(?i)^\\W*(?:urgent|immediate|final)\\s*(?:attention|action|notice)\\s*(?:required|needed)\\W*$"
+| project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, EmailDirection, Subject
+
+// KD04  Priority group urgent notice subjects (alert only)
+// Source: LIB 10, subject pattern only. The full rule also needs a body match, so this query is broader and must not act on its own.
+// Action: Alert only, no automatic action
+EmailEvents
+| where (EmailDirection in ("Intra-org", "Outbound") and SenderFromAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+    or (EmailDirection == "Intra-org" and RecipientEmailAddress matches regex "(?i)@students?\\.acpsd\\.net$")
+| where Subject matches regex "(?i)^[\\s!*.:\\-]{0,}(?:\\[external\\]\\s{0,})?(?:(?:important|urg[a-z]{1,4}|final|official|mandatory|required)\\s{1,}(?:notice|notification|update|alert|announcement|message|action|attention)\\s{0,}[.!]{0,}\\s{0,}$|urgent\\s{1,}action\\s{1,}required|action\\s{1,}required|(?:urg[a-z]{1,4}|final|important)\\b.{0,40}?\\b(?:account|email|mailbox|access)\\b|\\b(?:account|email|mailbox|access)\\b.{0,40}?\\b(?:verif\\w*|validat\\w*|suspend\\w*|terminat\\w*|deactivat\\w*|clos\\w*|lock\\w*|disabl\\w*|restrict\\w*)\\b|valid\\w*\\s{1,}your\\s{1,}account|(?:acpsd|aiken\\s*county)\\b\\s{0,}(?:\\w+\\s{1,}){0,2}(?:notice|notification|update|alert|announcement|message)\\b|(?:urg[a-z]{1,4}|final|important|official|immediate)\\s{1,}(?:notice|notification|alert|reminder)\\s{0,}[:\\-–—|]{0,}\\s{0,}.{0,80}?\\b(?:e-?mail|account|mailbox)\\s{1,}(?:update\\s{1,})?(?:validat\\w*|verif\\w*)|.{0,60}?\\b(?:e-?mail|account)\\b.{0,20}?\\b(?:urg[a-z]{1,4}|mandatory|final|immediate)\\b.{0,20}?\\b(?:verif\\w*|validat\\w*)|.{0,60}?\\baction\\s{1,}(?:required|needed)\\b|(?:mandatory|required|urgent|important|final)[:,\\-–—]{0,}\\s{1,}(?:[\\w:,\\-]{1,}\\s{1,}){0,3}(?:e-?mail|account|mailbox)\\s{1,}(?:verif\\w*|validat\\w*)|.{0,60}?\\b(?:e-?mail|account)\\s{1,}(?:verif\\w*|validat\\w*)\\s{1,}(?:required|needed|mandatory|notice|requests?|alert|deadline)\\b|(?:protect|secure)\\s{1,}your\\s{1,}(?:[\\w-]{1,}\\s{1,}){0,2}(?:account|e-?mail|mailbox)\\b|avoid\\s{1,}loo?sing\\s{1,}(?:your\\s{1,})?access\\b|.{0,40}?\\b20\\d{2}\\s{0,}[/\\-–]\\s{0,}(?:20)?\\d{2}\\s{1,}(?:e-?mail|student|account)\\s{1,}(?:account\\s{1,})?(?:verif\\w{0,}|validat\\w{0,}))"
+| project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, EmailDirection, Subject
+</script>
+
+  <script>
+    // Primary Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    function switchTab(id) {
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+      panels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + id));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Daily Subtabs
+    const dailyBtns = document.querySelectorAll('.subtab-btn');
+    const dailyPanels = document.querySelectorAll('.daily-panel');
+    dailyBtns.forEach(b => b.addEventListener('click', () => {
+      const key = b.dataset.daily;
+      dailyBtns.forEach(x => x.setAttribute('aria-selected', x.dataset.daily === key ? 'true' : 'false'));
+      dailyPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'daily-' + key));
+    }));
+
+    // Daily Checkboxes Persistence
+    const dailyCbs = document.querySelectorAll('.daily-cb');
+    dailyCbs.forEach(cb => {
+      if (localStorage.getItem('acpsd_daily_' + cb.dataset.save) === '1') cb.checked = true;
+      cb.addEventListener('change', () => localStorage.setItem('acpsd_daily_' + cb.dataset.save, cb.checked ? '1' : '0'));
+    });
+    function resetDailyChecks() {
+      dailyCbs.forEach(cb => { cb.checked = false; localStorage.removeItem('acpsd_daily_' + cb.dataset.save); });
+    }
+
+    // Setup Checkboxes Persistence & Progress
+    const setupCbs = document.querySelectorAll('.setup-cb');
+    function updateSetupProgress() {
+      const total = setupCbs.length;
+      let done = 0;
+      setupCbs.forEach(cb => { if (cb.checked) done++; });
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('setupProgressBar').style.width = pct + '%';
+      document.getElementById('setupProgressText').textContent = done + ' / ' + total;
+      document.getElementById('headerSetupPct').textContent = pct + '%';
+    }
+    setupCbs.forEach(cb => {
+      if (localStorage.getItem('acpsd_setup_' + cb.dataset.setup) === '1') cb.checked = true;
+      cb.addEventListener('change', () => {
+        localStorage.setItem('acpsd_setup_' + cb.dataset.setup, cb.checked ? '1' : '0');
+        updateSetupProgress();
+      });
+    });
+    updateSetupProgress();
+
+    // Copy Inline Snippet
+    function copyText(btn) {
+      const text = btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
+    // Download & Copy Embedded Scripts
+    function downloadEmbedded(sourceId, filename) {
+      const content = document.getElementById(sourceId).textContent;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    function copyEmbedded(sourceId, btn) {
+      const content = document.getElementById(sourceId).textContent;
+      navigator.clipboard.writeText(content).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied to Clipboard';
+        setTimeout(() => btn.textContent = orig, 1800);
+      });
+    }
+
+    // Interactive Severity Calculator
+    const sevCbs = document.querySelectorAll('.sev-cb');
+    function updateSeverity() {
+      let tier = 'low';
+      sevCbs.forEach(cb => {
+        if (!cb.checked) return;
+        const lvl = cb.dataset.level;
+        if (lvl === 'critical') tier = 'critical';
+        else if (lvl === 'high' && tier !== 'critical') tier = 'high';
+        else if (lvl === 'medium' && tier === 'low') tier = 'medium';
+      });
+      const box = document.getElementById('sevBox');
+      const badge = document.getElementById('sevBadge');
+      const action = document.getElementById('sevAction');
+      if (tier === 'critical') {
+        badge.textContent = 'CRITICAL';
+        badge.style.background = '#b42318';
+        badge.style.color = '#ffffff';
+        box.style.borderColor = '#b42318';
+        box.style.background = '#fef3f2';
+        action.textContent = 'Activate Incident Response Plan immediately. Notify district leadership at once, isolate affected accounts, purge all copies, and engage legal or law enforcement as directed.';
+      } else if (tier === 'high') {
+        badge.textContent = 'HIGH';
+        badge.style.background = '#8a5d00';
+        badge.style.color = '#ffffff';
+        box.style.borderColor = '#e9c46a';
+        box.style.background = '#fef7e6';
+        action.textContent = 'Full containment under 60 minutes. Notify leadership within 15 minutes, soft delete all copies, revoke sessions and MFA, remove inbox forwarding rules, and notify recipients.';
+      } else if (tier === 'medium') {
+        badge.textContent = 'MEDIUM';
+        badge.style.background = '#1f5f9e';
+        badge.style.color = '#ffffff';
+        box.style.borderColor = '#1f5f9e';
+        box.style.background = '#eef3fa';
+        action.textContent = 'Purge all copies in Threat Explorer, add sender and URL indicators to Tenant Allow/Block List, and monitor for follow up waves over 24 hours.';
+      } else {
+        badge.textContent = 'LOW';
+        badge.style.background = '#dde8f6';
+        badge.style.color = '#0c1a2e';
+        box.style.borderColor = '#d5dde8';
+        box.style.background = '#f8fafc';
+        action.textContent = 'Purge the single external message, block the sender in Tenant Allow/Block List, and close the ticket.';
+      }
+    }
+    sevCbs.forEach(cb => cb.addEventListener('change', updateSeverity));
+
+    // Library Reference Table
+    const libraries = [
+      { id: 'LIB 01', name: 'Credential and campaign lures (priority group)', logic: 'Any pattern', action: 'Soft delete / Quarantine', status: 'KD03 (17 subjects) + Body patterns in reserve', cat: 'defender' },
+      { id: 'LIB 02', name: 'Account and credential threat subjects', logic: 'Any pattern (19)', action: 'Soft delete', status: 'Deployed as Defender KD01', cat: 'defender' },
+      { id: 'LIB 03', name: 'Job offer subjects', logic: 'Any pattern (4)', action: 'Soft delete', status: 'Deployed as Defender KD02', cat: 'defender' },
+      { id: 'LIB 04', name: 'Job scam pattern A', logic: 'All patterns (2)', action: 'Quarantine', status: 'Deployed as Exchange PH 03A, PH 03B (6,146 chars)', cat: 'exchange' },
+      { id: 'LIB 05', name: 'Job scam pattern B', logic: 'All patterns (2)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 06', name: 'Job scam pattern C', logic: 'All patterns (2)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 07', name: 'Job scam pattern D', logic: 'All patterns (2)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 08', name: 'Part time assistant scam pattern A', logic: 'All patterns (3)', action: 'Quarantine', status: 'Deployed as Exchange PH 04A, PH 04B, PH 04C (7,359 chars)', cat: 'exchange' },
+      { id: 'LIB 09', name: 'Part time assistant scam pattern B', logic: 'All patterns (3)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 10', name: 'Urgent notice lure', logic: 'All patterns (2)', action: 'Alert only / Quarantine', status: 'Subject deployed as Defender KD04 (Alert only)', cat: 'defender' },
+      { id: 'LIB 11', name: 'Account final notice lure', logic: 'All patterns (3)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 12', name: 'Microsoft account lure', logic: 'All patterns (4)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 13', name: 'Giveaway lure', logic: 'All patterns (2)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 14', name: 'Donation and orphanage lure', logic: 'All patterns (4)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 15', name: 'Malware and system event lure', logic: 'All patterns (3)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 16', name: 'Account validation lure', logic: 'All patterns (2)', action: 'Quarantine', status: 'Reserve library (rotate by weekly volume)', cat: 'reserve' },
+      { id: 'LIB 17', name: 'MFA prompt lure to priority group', logic: 'All patterns (2)', action: 'Quarantine', status: 'Deployed as Exchange PH 02 (170 chars)', cat: 'exchange' },
+      { id: 'LIB 18', name: 'Throwaway sender hostnames (low cost TLDs)', logic: 'Any pattern (1)', action: 'Junk (SCL 6)', status: 'Deployed as Exchange PH 06 (114 chars)', cat: 'exchange' },
+      { id: 'LIB 19', name: 'File share notices copying outside address', logic: 'All patterns (3)', action: 'Prepend [EXTERNAL]', status: 'Deployed as Exchange PH 05 (58 chars)', cat: 'exchange' },
+      { id: 'LIB 20', name: 'MFA enrollment lure from outside', logic: 'Any pattern (1)', action: 'Quarantine', status: 'Deployed as Exchange PH 01 (160 chars)', cat: 'exchange' }
+    ];
+    function renderLibraries(filter) {
+      const tbody = document.getElementById('libTableBody');
+      tbody.innerHTML = '';
+      libraries.filter(l => filter === 'all' || l.cat === filter).forEach(l => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family:monospace; font-weight:700; white-space:nowrap;">${l.id}</td>
+          <td style="font-weight:600;">${l.name}</td>
+          <td style="color:var(--md-ink-soft); white-space:nowrap;">${l.logic}</td>
+          <td style="color:var(--md-ink-soft); white-space:nowrap;">${l.action}</td>
+          <td>${l.status}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById('libFilter').addEventListener('change', e => renderLibraries(e.target.value));
+    renderLibraries('all');
+  </script>
+</body>
+</html>
