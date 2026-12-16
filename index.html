@@ -501,6 +501,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">4. ACPSD Scripts (Download)</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="triage">5. Fast Phish Triage</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="budget">6. Rules &amp; 20 KB Budget</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="dmarc">7. SPF, DKIM &amp; DMARC</button>
       </nav>
     </header>
 
@@ -1201,6 +1202,224 @@ Get-Mailbox user@acpsd.net | fl ForwardingSmtpAddress,DeliverToMailboxAndForward
       </div>
     </section>
 
+    <!-- TAB 7: SPF, DKIM & DMARC ROLLOUT -->
+    <section id="tab-dmarc" class="panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Staged SPF, DKIM &amp; DMARC Rollout for ACPSD (8 Week Zero Breakage Plan)</h2>
+            <p class="muted">Defender's "Honor DMARC policy" setting only stops domain spoofing when SPF, DKIM, and DMARC are properly published across <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, and <code class="inline">students.acpsd.net</code>. Follow these four stages gradually so legitimate district mail (SIS, payroll, parent alerts, copiers) is never broken.</p>
+          </div>
+          <span class="chip chip-accent">All 3 Domains</span>
+        </div>
+
+        <!-- Visual 4 Stage Progression -->
+        <div class="svg-wrap" style="margin-bottom: 18px;">
+          <svg viewBox="0 0 980 155" role="img" aria-label="Four stage DMARC enforcement timeline">
+            <defs>
+              <marker id="arrDmarc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a586b" />
+              </marker>
+            </defs>
+
+            <rect x="8" y="16" width="218" height="122" rx="14" fill="#eef3fa" stroke="#1f5f9e" stroke-width="2" />
+            <text x="24" y="42" fill="#1f5f9e" font-size="12" font-weight="700">STAGE 1 (WEEKS 1 TO 2)</text>
+            <text x="24" y="64" fill="#0c1a2e" font-size="14" font-weight="700">SPF, DKIM &amp; p=none</text>
+            <text x="24" y="86" fill="#4a586b" font-size="12">Turn on M365 DKIM signing</text>
+            <text x="24" y="104" fill="#4a586b" font-size="12">Publish p=none on all 3 domains</text>
+            <text x="24" y="122" fill="#4a586b" font-size="12">Collect rua reports (zero impact)</text>
+
+            <line x1="226" y1="77" x2="254" y2="77" stroke="#4a586b" stroke-width="2" marker-end="url(#arrDmarc)" />
+
+            <rect x="260" y="16" width="218" height="122" rx="14" fill="#f8fafc" stroke="#0c1a2e" stroke-width="2" />
+            <text x="276" y="42" fill="#0c1a2e" font-size="12" font-weight="700">STAGE 2 (WEEKS 3 TO 4)</text>
+            <text x="276" y="64" fill="#0c1a2e" font-size="14" font-weight="700">Fix Legitimate Senders</text>
+            <text x="276" y="86" fill="#4a586b" font-size="12">Align SIS, HR, parent tools</text>
+            <text x="276" y="104" fill="#4a586b" font-size="12">Keep SPF under 10 DNS lookups</text>
+            <text x="276" y="122" fill="#4a586b" font-size="12">Reach 98%+ pass rate</text>
+
+            <line x1="478" y1="77" x2="506" y2="77" stroke="#4a586b" stroke-width="2" marker-end="url(#arrDmarc)" />
+
+            <rect x="512" y="16" width="218" height="122" rx="14" fill="#fef7e6" stroke="#8a5d00" stroke-width="2" />
+            <text x="528" y="42" fill="#8a5d00" font-size="12" font-weight="700">STAGE 3 (WEEKS 5 TO 6)</text>
+            <text x="528" y="64" fill="#0c1a2e" font-size="14" font-weight="700">p=quarantine Ramp</text>
+            <text x="528" y="86" fill="#4a586b" font-size="12">Start pct=10 for 7 days</text>
+            <text x="528" y="104" fill="#4a586b" font-size="12">Raise to pct=50 then pct=100</text>
+            <text x="528" y="122" fill="#4a586b" font-size="12">Watch Quarantine for misses</text>
+
+            <line x1="730" y1="77" x2="758" y2="77" stroke="#4a586b" stroke-width="2" marker-end="url(#arrDmarc)" />
+
+            <rect x="764" y="16" width="208" height="122" rx="14" fill="#ecfdf3" stroke="#146c43" stroke-width="2" />
+            <text x="780" y="42" fill="#146c43" font-size="12" font-weight="700">STAGE 4 (WEEKS 7 TO 8+)</text>
+            <text x="780" y="64" fill="#0c1a2e" font-size="14" font-weight="700">p=reject + sp=reject</text>
+            <text x="780" y="86" fill="#4a586b" font-size="12">Ramp pct=25 then pct=100</text>
+            <text x="780" y="104" fill="#4a586b" font-size="12">Blocks spoofing globally</text>
+            <text x="780" y="122" fill="#4a586b" font-size="12">Lock unused subdomains</text>
+          </svg>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Never Jump Straight to p=reject:</strong> Going directly to <code class="inline">p=reject</code> without 2 weeks of <code class="inline">p=none</code> monitoring can silently block legitimate emails from your Student Information System, parent notification tools, payroll vendors, or multifunction copiers.
+        </div>
+
+        <!-- Stage 1 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Stage 1 (Weeks 1 to 2): Check Current DNS, Enable DKIM &amp; Publish p=none</h3>
+            <span class="chip">Zero Impact Monitoring</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d1_1" />
+              <span class="check-text">
+                <strong>1. Audit current SPF, DKIM, and DMARC records on all three ACPSD domains</strong>
+                Run the PowerShell check below from any workstation to see what is currently published for <code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, and <code class="inline">students.acpsd.net</code>.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d1_2" />
+              <span class="check-text">
+                <strong>2. Verify SPF includes Microsoft 365 and stays under 10 DNS lookups</strong>
+                Each domain must have only ONE TXT record starting with <code class="inline">v=spf1</code> (example: <code class="inline">v=spf1 include:spf.protection.outlook.com ~all</code> plus any verified sending services). Exceeding 10 DNS lookups causes permanent SPF failure (PermError).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d1_3" />
+              <span class="check-text">
+                <strong>3. Enable DKIM signing in Defender for all three domains</strong>
+                Open <code class="inline">security.microsoft.com/dkimv2</code>. Click each domain (<code class="inline">acpsd.net</code>, <code class="inline">student.acpsd.net</code>, <code class="inline">students.acpsd.net</code>), click <strong>Create DKIM keys</strong>, publish the two CNAME records (<code class="inline">selector1._domainkey</code> and <code class="inline">selector2._domainkey</code>) in your public DNS, wait 15 minutes, then toggle <strong>Sign messages for this domain with DKIM signatures</strong> to Enabled.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d1_4" />
+              <span class="check-text">
+                <strong>4. Publish DMARC in monitoring mode (p=none) on all three domains</strong>
+                Create a TXT record at <code class="inline">_dmarc.acpsd.net</code>, <code class="inline">_dmarc.student.acpsd.net</code>, and <code class="inline">_dmarc.students.acpsd.net</code> pointing aggregate reports (<code class="inline">rua</code>) to a dedicated mailbox (such as <code class="inline">dmarc@acpsd.net</code>) or a free/low cost DMARC report parser.
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code># 1. Inspect current SPF and DMARC DNS records for all 3 ACPSD domains
+foreach ($d in @('acpsd.net','student.acpsd.net','students.acpsd.net')) {
+  Write-Host "=== $d ===" -ForegroundColor Cyan
+  (Resolve-DnsName -Name $d -Type TXT -ErrorAction SilentlyContinue).Strings | Where-Object { $_ -like "v=spf1*" }
+  (Resolve-DnsName -Name "_dmarc.$d" -Type TXT -ErrorAction SilentlyContinue).Strings
+}
+
+# 2. Check Microsoft 365 DKIM signing status (requires Connect-ExchangeOnline)
+Get-DkimSigningConfig | Format-Table Domain, Enabled, Selector1CNAME, Selector2CNAME
+
+# 3. Stage 1 DNS TXT Record value for _dmarc.acpsd.net, _dmarc.student.acpsd.net, _dmarc.students.acpsd.net
+v=DMARC1; p=none; rua=mailto:dmarc@acpsd.net; fo=1; adkim=r; aspf=r;</code></pre>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Stage 2 (Weeks 3 to 4): Inventory &amp; Align Legitimate Third Party Senders</h3>
+            <span class="chip">Cleanup Phase</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d2_1" />
+              <span class="check-text">
+                <strong>1. Review 14 days of aggregate (rua) DMARC reports</strong>
+                List every service sending mail as <code class="inline">@acpsd.net</code>, <code class="inline">@student.acpsd.net</code>, or <code class="inline">@students.acpsd.net</code> (common school district senders: PowerSchool/SIS, parent messaging apps, HR/payroll, help desk ticketing, library/cafeteria systems, and scan to email copiers).
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d2_2" />
+              <span class="check-text">
+                <strong>2. Enable custom DKIM signing on every legitimate third party sender</strong>
+                DKIM survives email forwarding and does not consume SPF DNS lookups. If a vendor cannot sign DKIM with your domain, move that vendor to a dedicated subdomain (such as <code class="inline">notify.acpsd.net</code>) with its own SPF record.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d2_3" />
+              <span class="check-text">
+                <strong>3. Confirm 98%+ DMARC pass rate on legitimate mail</strong>
+                Do not advance to Stage 3 until every known district system passes SPF or DKIM with domain alignment.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="subcard" style="margin-bottom:14px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Stage 3 (Weeks 5 to 6): Gradual Ramp to p=quarantine</h3>
+            <span class="chip">Soft Enforcement</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d3_1" />
+              <span class="check-text">
+                <strong>Week 5: Switch to p=quarantine at pct=10 (then pct=50)</strong>
+                Failing spoofed messages start routing to Junk/Quarantine for 10% of volume first, then 50% after 3 to 4 clean days. Monitor your Morning Sweep quarantine review for any missed district sender.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d3_2" />
+              <span class="check-text">
+                <strong>Week 6: Raise to p=quarantine at pct=100</strong>
+                Hold at 100% quarantine for a full 7 days with zero legitimate district senders caught.
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code># Week 5 starting record (10% of failing mail quarantined)
+v=DMARC1; p=quarantine; pct=10; rua=mailto:dmarc@acpsd.net; fo=1; adkim=r; aspf=r;
+
+# Week 6 full quarantine record (100% of failing mail quarantined)
+v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@acpsd.net; fo=1; adkim=r; aspf=r;</code></pre>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="subcard">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3>Stage 4 (Weeks 7 to 8+): Full Enforcement (p=reject) &amp; Parked Domain Lock</h3>
+            <span class="chip" style="background:var(--md-success-bg); color:var(--md-success);">Full Spoof Protection</span>
+          </div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d4_1" />
+              <span class="check-text">
+                <strong>Week 7: Move to p=reject at pct=25, then Week 8: pct=100 with sp=reject</strong>
+                Adding <code class="inline">sp=reject</code> blocks attackers from spoofing nonexistent subdomains (like <code class="inline">payroll.acpsd.net</code> or <code class="inline">helpdesk.acpsd.net</code>). Update SPF from <code class="inline">~all</code> to <code class="inline">-all</code> once verified.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d4_2" />
+              <span class="check-text">
+                <strong>Lock down any retired or non sending ACPSD domains immediately</strong>
+                If either <code class="inline">student.acpsd.net</code> or <code class="inline">students.acpsd.net</code> (or any parked district domain) does not send mail, publish a null SPF (<code class="inline">v=spf1 -all</code>) and <code class="inline">p=reject; sp=reject</code> immediately so attackers cannot abuse it.
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dmarc-cb" data-dmarc="d4_3" />
+              <span class="check-text">
+                <strong>Verify Defender Anti Phishing honors DMARC</strong>
+                In <code class="inline">security.microsoft.com</code> &gt; Threat policies &gt; Anti phishing, confirm <strong>Honor DMARC record policy when the message is detected as spoof</strong> is enabled (Quarantine for p=quarantine, Reject/Quarantine for p=reject).
+              </span>
+            </label>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+            <pre><code># Stage 4 final enforced DMARC TXT record (acpsd.net, student.acpsd.net, students.acpsd.net)
+v=DMARC1; p=reject; pct=100; sp=reject; rua=mailto:dmarc@acpsd.net; fo=1; adkim=r; aspf=r;
+
+# Optional: Parked / non sending domain lock (SPF + DMARC)
+TXT @      -> v=spf1 -all
+TXT _dmarc -> v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@acpsd.net;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- Embedded ACPSD Scripts for One Click Download & Copy -->
@@ -1465,6 +1684,13 @@ EmailEvents
       });
     });
     updateSetupProgress();
+
+    // DMARC Rollout Checkboxes Persistence
+    const dmarcCbs = document.querySelectorAll('.dmarc-cb');
+    dmarcCbs.forEach(cb => {
+      if (localStorage.getItem('acpsd_dmarc_' + cb.dataset.dmarc) === '1') cb.checked = true;
+      cb.addEventListener('change', () => localStorage.setItem('acpsd_dmarc_' + cb.dataset.dmarc, cb.checked ? '1' : '0'));
+    });
 
     // Copy Inline Snippet
     function copyText(btn) {
