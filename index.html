@@ -132,8 +132,8 @@
     /* Navigation Tabs */
     .nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--md-outline-light);
@@ -143,7 +143,7 @@
       border: 1px solid var(--md-outline);
       background: var(--md-surface);
       color: var(--md-ink);
-      padding: 9px 16px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -262,8 +262,8 @@
     /* Subtabs */
     .subtabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
       margin-bottom: 16px;
     }
     .subtab-btn {
@@ -484,8 +484,8 @@
             <div class="kpi-val">3 Layers (A5)</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">Exchange Budget</div>
-            <div class="kpi-val">14,007 / 20,480</div>
+            <div class="kpi-label">Rule Text Cap</div>
+            <div class="kpi-val">14,007 / 20,480 chars</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Setup Progress</div>
@@ -495,12 +495,12 @@
       </div>
 
       <nav class="nav-tabs" role="tablist" aria-label="Playbook Sections">
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">1. Visual Architecture</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="daily">2. Daily Workflow (30 Min)</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="setup">3. Step by Step A5 Setup</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">4. ACPSD Scripts (Download)</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="triage">5. Fast Phish Triage</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="budget">6. Rules &amp; 20 KB Budget</button>
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">1. Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="daily">2. Daily Routine (30m)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="setup">3. A5 Setup Guide</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">4. ACPSD Scripts</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="triage">5. Fast Triage</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="budget">6. Rules &amp; 20 KB Cap</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="dmarc">7. SPF, DKIM &amp; DMARC</button>
       </nav>
     </header>
